@@ -46,6 +46,7 @@ import ppioIcon from '@/assets/icons/sponsors/ppio.png';
 import fluxaIcon from '@/assets/icons/sponsors/fluxa.png';
 import api88Icon from '@/assets/icons/sponsors/88api.png';
 import fastaitokenIcon from '@/assets/icons/sponsors/fastaitoken.png';
+import apioneIcon from '@/assets/icons/sponsors/apione.png';
 
 import kimiBannerZh from '@/assets/banners/sponsors/kimi-banner-zh.png';
 import kimiBannerEn from '@/assets/banners/sponsors/kimi-banner-en.png';
@@ -139,6 +140,7 @@ const sponsorDisplayOrder = [
   'xycai',
   'alltokens',
   'alltokens-si',
+  'apione',
   'fastaitoken',
 ] as const;
 
@@ -1201,6 +1203,29 @@ export const sponsors: Sponsor[] = ([
     },
   },
   {
+    id: 'apione',
+    name: 'APIONE',
+    icon: apioneIcon,
+    url: 'https://apione.ai/zh?source=ccswitch',
+    tier: 'standard',
+    category: 'aggregator',
+    iconFollowsTheme: true,
+    tagline: {
+      zh: '一键接入 Claude、GPT、Gemini 等主流 AI 模型',
+      en: 'One-click access to Claude, GPT, Gemini, and other leading AI models',
+      ja: 'Claude、GPT、Gemini などの主要 AI モデルにワンクリックで接続',
+    },
+    description: {
+      zh: 'APIONE 一键接入 Claude、GPT、Gemini 等主流 AI 模型，畅享高性价比的 AI 编程体验。网页端开箱即用，支持 AI 对话、图片生成、视频生成，多档优惠线路，降低 API 调用成本。',
+      en: 'APIONE gives you one-click access to Claude, GPT, Gemini, and other leading AI models for cost-effective AI coding. Its web app works out of the box for AI chat, image generation, and video generation, and multiple discounted routes help lower your API costs.',
+      ja: 'APIONE は Claude、GPT、Gemini などの主要 AI モデルにワンクリックで接続でき、コストパフォーマンスの高い AI コーディングを実現します。Web 版はすぐに使え、AI チャット・画像生成・動画生成に対応。複数の割引ルートで API の利用コストを抑えられます。',
+    },
+    perk: {
+      zh: '新用户注册即送 $5 体验额度',
+      en: '$5 in trial credit for new users on sign-up',
+      ja: '新規登録で $5 分のお試しクレジット',
+    },
+  },  {
     id: 'fastaitoken',
     name: 'FastAIToken',
     icon: fastaitokenIcon,
@@ -1223,6 +1248,7 @@ export const sponsors: Sponsor[] = ([
       ja: '招待リンクから登録で $10 分のクレジット、最安で定価の 6%、法人向けの請求書発行に対応',
     },
   },
+
 ] satisfies Sponsor[]).sort(
   (left, right) =>
     (sponsorDisplayRank.get(left.id) ?? sponsorDisplayOrder.length) -
