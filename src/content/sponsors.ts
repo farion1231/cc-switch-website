@@ -1204,7 +1204,7 @@ export const sponsors: Sponsor[] = ([
     id: 'fastaitoken',
     name: 'FastAIToken',
     icon: fastaitokenIcon,
-    url: 'https://www.fastaitoken.com',
+    url: 'https://www.fastaitoken.com/register?promo=CC-SWITCH&utm=ccs',
     tier: 'standard',
     category: 'aggregator',
     tagline: {
@@ -1218,9 +1218,9 @@ export const sponsors: Sponsor[] = ([
       ja: 'FastAIToken は Claude、GPT、DeepSeek などの主要モデルへのワンストップ接続を提供します。統合認証、スマートルーティング、セッション維持、使用量の計測、チームのクォータ管理を備え、1 つの API であらゆる AI モデルに接続できます。',
     },
     perk: {
-      zh: '最低 0.6 折，支持对公开票',
-      en: 'As low as 6% of list price, with corporate invoicing',
-      ja: '最安で定価の 6%、法人向けの請求書発行に対応',
+      zh: '邀请链接注册赠送 $10 额度，最低 0.6 折，支持对公开票',
+      en: '$10 in credit when you sign up via the invite link, as low as 6% of list price, with corporate invoicing',
+      ja: '招待リンクから登録で $10 分のクレジット、最安で定価の 6%、法人向けの請求書発行に対応',
     },
   },
 ] satisfies Sponsor[]).sort(
