@@ -1074,7 +1074,7 @@ export const sponsors: Sponsor[] = ([
     id: 'sudocode',
     name: 'SudoCode.chat',
     icon: sudocodeIcon,
-    url: 'https://sudocode.chat/sign-up?aff=CC-SWITCH&utm_source=cc-switch&utm_medium=sponsor&utm_campaign=ccswitch',
+    url: 'https://links.sudocode.chat/cc-switch-web',
     tier: 'standard',
     category: 'relay',
     tagline: {
