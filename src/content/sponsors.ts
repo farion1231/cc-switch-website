@@ -786,7 +786,7 @@ export const sponsors: Sponsor[] = ([
     id: '88api',
     name: '88API',
     icon: api88Icon,
-    url: 'https://88api.ai/sign-up?aff=HSGY',
+    url: 'https://88api.net/sign-up?aff=HSGY',
     tier: 'standard',
     category: 'aggregator',
     iconBg: 'dark',
