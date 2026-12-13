@@ -68,8 +68,6 @@ export function ProvidersPane({ app, state, onChange }: ProvidersPaneProps) {
 
       {app.kind === 'switch' ? (
         <SwitchModeBody app={app} state={state} onChange={onChange} />
-      ) : app.kind === 'launch' ? (
-        <LaunchBody app={app} />
       ) : (
         <AdditiveBody app={app} state={state} onChange={onChange} />
       )}
@@ -329,27 +327,6 @@ function ModeBadge({ app, state }: { app: DemoApp; state: AppDemoState }) {
   );
 }
 
-/** Antigravity: a key only reaches the agy that CC Switch starts, so every card just opens a terminal. */
-function LaunchBody({ app }: { app: DemoApp }) {
-  const { t } = useLanguage();
-  const w = t.demo.window;
-
-  return (
-    <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-4 sm:px-6">
-      <CardList>
-        {app.providers.map((provider) => (
-          <DemoProviderCard
-            key={provider.name}
-            provider={provider}
-            chips={officialChip(provider, w.chip.official)}
-            button={{ key: 'openTerminal', label: w.action.openTerminal, onClick: () => undefined }}
-          />
-        ))}
-      </CardList>
-    </div>
-  );
-}
-
 function AdditiveBody({ app, state, onChange }: ProvidersPaneProps) {
   const { t } = useLanguage();
   const w = t.demo.window;
@@ -370,8 +347,8 @@ function AdditiveBody({ app, state, onChange }: ProvidersPaneProps) {
       key: 'remove',
       label: w.action.remove,
       onClick: () => onChange({ ...state, added: state.added.filter((name) => name !== provider.name) }),
-      // WorkBuddy stays signed in to one account; adding another official card is how to switch.
-      disabledReason: exclusive.includes(provider.name) ? w.reason.workbuddyOnlyOne : undefined,
+      // Official accounts stay signed in to one account; adding another official card is how to switch.
+      disabledReason: exclusive.includes(provider.name) ? fill(w.reason.onlyOneAccount, { app: app.label }) : undefined,
     };
   };
 

@@ -3,6 +3,8 @@ import {
   agyProviders,
   claudeDesktopProviders,
   claudeProviders,
+  CODEBUDDY_OFFICIAL,
+  codebuddyProviders,
   codexProviders,
   COPILOT_OFFICIAL,
   copilotProviders,
@@ -17,13 +19,17 @@ import {
   openClawProviders,
   opencodeProviders,
   piProviders,
+  QODER_OFFICIAL,
+  qoderProviders,
   WORKBUDDY_OFFICIAL,
   workbuddyProviders,
+  zcodeProviders,
   type Provider,
 } from '@/content/providers';
 
 import antigravityIcon from '@/assets/icons/antigravity.svg';
 import claudeIcon from '@/assets/icons/claude.svg';
+import codebuddyIconSvg from '@/assets/icons/codebuddy.svg?raw';
 import copilotIconSvg from '@/assets/icons/githubcopilot.svg?raw';
 import deepseekIcon from '@/assets/icons/deepseek.svg';
 import geminiIcon from '@/assets/icons/gemini.svg';
@@ -36,7 +42,9 @@ import openaiIconSvg from '@/assets/icons/openai.svg?raw';
 import openClawIcon from '@/assets/icons/openclaw.svg';
 import openCodeIcon from '@/assets/icons/opencode.svg';
 import piIconSvg from '@/assets/icons/pi.svg?raw';
+import qoderIconSvg from '@/assets/icons/qoder.svg?raw';
 import workbuddyIcon from '@/assets/icons/workbuddy.svg';
+import zcodeIcon from '@/assets/icons/zcode.png';
 
 export type AppId =
   | 'claude'
@@ -54,7 +62,10 @@ export type AppId =
   | 'agy'
   | 'omp'
   | 'copilot'
-  | 'workbuddy';
+  | 'workbuddy'
+  | 'codebuddy'
+  | 'zcode'
+  | 'qoder';
 
 export type AppMode = 'direct' | 'route' | 'stack';
 
@@ -62,9 +73,8 @@ export type AppMode = 'direct' | 'route' | 'stack';
  * How the app's page works, as in the real app:
  * - switch: one provider at a time, with the Direct / Routing (/ Aggregation) tabs
  * - additive: several providers written at once, Add / Remove
- * - launch: Antigravity, no provider in use; every card opens a terminal with it
  */
-export type AppKind = 'switch' | 'additive' | 'launch';
+export type AppKind = 'switch' | 'additive';
 
 export interface DemoApp {
   id: AppId;
@@ -88,7 +98,10 @@ export interface DemoApp {
    * signed-in account (no button), Copilot CLI's own login (Open Terminal).
    */
   pinned?: Record<string, 'none' | 'openTerminal'>;
-  /** WorkBuddy's official cards: only the signed-in account is in Added; adding another swaps it in. */
+  /**
+   * Official account cards (WorkBuddy, CodeBuddy, Qoder): only the signed-in account is in Added;
+   * adding another swaps it in.
+   */
   exclusive?: string[];
   /** DeepSeek Harness writes one list into both its Web and Desktop configs. */
   sharedList?: boolean;
@@ -118,7 +131,8 @@ export const demoApps: DemoApp[] = [
     // Opens in Routing, so the sidebar shows the tag and model-mapping providers are usable.
     initialMode: 'route',
     stack: { default: 'Kimi For Coding', members: { 'Kimi For Coding': 2, APINebula: 2, OpenRouter: 3 } },
-    needsRoute: ['APINebula', 'PatewayAI', 'OpenRouter'],
+    // Presets marked as model mapping (claudeDesktopMode: proxy) only work through routing.
+    needsRoute: ['Kimi For Coding', 'OpenRouter'],
   },
   {
     id: 'codex',
@@ -130,8 +144,6 @@ export const demoApps: DemoApp[] = [
     providers: codexProviders,
     initialMode: 'stack',
     stack: { default: 'OpenAI Official', members: { 'OpenAI Official': 6, 'Kimi For Coding': 2, PackyCode: 3, AICodeMirror: 2 } },
-    // The OpenRouter preset speaks OpenAI Chat, which Codex can only reach through routing.
-    needsRoute: ['OpenRouter'],
   },
   { id: 'gemini', label: 'Gemini CLI', icon: geminiIcon, kind: 'switch', modes: ['direct', 'route'], providers: geminiProviders },
   {
@@ -208,8 +220,11 @@ export const demoApps: DemoApp[] = [
     id: 'agy',
     label: 'Antigravity',
     icon: antigravityIcon,
-    kind: 'launch',
+    kind: 'switch',
+    modes: ['direct', 'route', 'stack'],
     providers: agyProviders,
+    // Aggregation only takes routable cards on the default provider's protocol.
+    stack: { default: 'PackyCode', members: { PackyCode: 3, AICodeMirror: 2, APINebula: 2 } },
   },
   {
     id: 'omp',
@@ -238,6 +253,34 @@ export const demoApps: DemoApp[] = [
     providers: workbuddyProviders,
     added: [WORKBUDDY_OFFICIAL[0], 'Kimi For Coding'],
     exclusive: WORKBUDDY_OFFICIAL,
+  },
+  {
+    id: 'codebuddy',
+    label: 'CodeBuddy CLI',
+    icon: '',
+    iconSvg: codebuddyIconSvg,
+    kind: 'additive',
+    providers: codebuddyProviders,
+    added: [CODEBUDDY_OFFICIAL[0], 'DeepSeek'],
+    exclusive: CODEBUDDY_OFFICIAL,
+  },
+  {
+    id: 'zcode',
+    label: 'ZCode',
+    icon: zcodeIcon,
+    kind: 'additive',
+    providers: zcodeProviders,
+    added: ['Z.ai API Key', 'DeepSeek'],
+  },
+  {
+    id: 'qoder',
+    label: 'Qoder CLI',
+    icon: '',
+    iconSvg: qoderIconSvg,
+    kind: 'additive',
+    providers: qoderProviders,
+    added: [QODER_OFFICIAL[0], 'Kimi For Coding'],
+    exclusive: QODER_OFFICIAL,
   },
 ];
 

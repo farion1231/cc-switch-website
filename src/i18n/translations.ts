@@ -41,20 +41,20 @@ export const translations = {
       subtitle: '一个应用管理供应商、路由、用量、会话和技能',
       items: [
         {
-          title: '一个应用，十六个工具',
-          description: '一个界面管理 Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Antigravity、Oh My Pi、GitHub Copilot CLI 和 WorkBuddy 的供应商配置。',
+          title: '一个应用，十九个工具',
+          description: '一个界面管理 Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Antigravity、Oh My Pi、GitHub Copilot CLI、WorkBuddy、CodeBuddy CLI、ZCode 和 Qoder CLI 的供应商配置。',
         },
         {
           title: '告别手动编辑',
-          description: '内置 90+ 供应商预设，包括 AWS Bedrock、NVIDIA NIM 和社区中转服务。选一个预设、填入 Key 就能一键切换，不用再手改 JSON、TOML、YAML 或 .env 文件，原有配置也不会丢失。',
+          description: '内置 90+ 供应商预设，包括 AWS Bedrock、NVIDIA NIM 和社区中转服务。选一个预设、填入 Key 就能一键切换，不用再手改 JSON、TOML、YAML 或 .env 文件，原有配置也不会丢失。官方订阅也能多账号切换：在授权中心登录多个 Claude、ChatGPT、GitHub Copilot 等账号，切卡片就换号。',
         },
         {
           title: '在 Claude Code 里用 GPT，在 Codex 里用 Claude',
-          description: '内置本地路由，自动转换 Anthropic、OpenAI、Gemini 的接口格式；熔断器和故障转移队列会在主供应商异常时自动切到备用供应商。',
+          description: '直连、路由、聚合按需选择：路由在本机自动转换 Anthropic、OpenAI、Gemini 的接口格式，主供应商异常时自动故障转移；聚合把多家供应商的模型放进同一个模型列表，按所选模型分发请求。',
         },
         {
           title: 'MCP、Skills 与提示词集中管理',
-          description: 'MCP 和 Skills 添加一次，按工具勾选同步；提示词按工具分别维护。还能浏览、搜索各工具的会话历史，并复制恢复命令。',
+          description: 'MCP 和 Skills 添加一次，按工具勾选同步；提示词按工具分别维护，各工具的官方插件也在同一处管理。会话记录被整理成阅读页：每一轮做了什么、改了哪些文件、哪一步失败了一目了然，可搜索、导出，并复制恢复命令。',
         },
         {
           title: '用量与额度一目了然',
@@ -62,7 +62,7 @@ export const translations = {
         },
         {
           title: '跨平台，开源免费',
-          description: '基于 Tauri 2 构建的原生桌面应用，支持 Windows、macOS 和 Linux；MIT 协议开源，完全免费，欢迎贡献代码和反馈。',
+          description: '基于 Tauri 2 构建的原生桌面应用，支持 Windows、macOS 和 Linux；「应用」页可以一键安装、升级各命令行工具。MIT 协议开源，完全免费，欢迎贡献代码和反馈。',
         },
       ],
     },
@@ -180,7 +180,7 @@ export const translations = {
           needsRoute: '需要路由：{reason}，不能直连。',
           openaiChat: '使用 OpenAI Chat 接口格式',
           desktopMapping: '使用模型映射（Claude Desktop 只认 Claude 模型名）',
-          workbuddyOnlyOne: 'WorkBuddy 同时只能登录一个账号，添加另一张官方卡即可切换。',
+          onlyOneAccount: '{app} 同时只能登录一个账号，添加另一张官方卡即可切换。',
         },
         quota: {
           tierLeft: '{label}剩余 {value}%',
@@ -292,7 +292,7 @@ export const translations = {
         },
         {
           question: '支持哪些 AI 编程工具？',
-          answer: '目前支持 16 个工具：Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build 为切换式，同一时间只启用一个供应商；OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Oh My Pi、WorkBuddy 为共存式，可以同时添加多个供应商；Antigravity 不改写配置，在供应商卡片上点「打开终端」，就用这家启动 agy；GitHub Copilot CLI 两种都有：自带模型的供应商可以同时添加，官方登录卡只用来打开终端。各工具支持的功能（MCP、Skills、提示词、本地路由等）不完全相同，详见 GitHub README 的「各工具支持的功能」一节。',
+          answer: '目前支持 19 个工具：Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、Antigravity 为切换式，同一时间只启用一个供应商，可以直连，也可以经本地路由转发；OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Oh My Pi、WorkBuddy、CodeBuddy CLI、ZCode、Qoder CLI 为共存式，可以同时添加多个供应商；GitHub Copilot CLI 两种都有：自带模型的供应商可以同时添加，官方登录卡只用来打开终端。各工具支持的功能（MCP、Skills、提示词、本地路由等）不完全相同，详见 GitHub README 的「各工具支持的功能」一节。',
         },
         {
           question: '我的 API Key 安全吗？',
@@ -398,6 +398,7 @@ export const translations = {
       universalNote: 'Apple Silicon 与 Intel 通用',
       macNotarized: 'macOS 安装包已通过 Apple 代码签名与公证',
       brewNote: '也可以通过 Homebrew 安装：',
+      aurNote: 'Arch Linux 用户也可以从 AUR 安装：',
       otherPlatformsHint: '不是你的设备？在下方选择其他平台。',
       allPlatforms: '全部平台',
       recommended: '推荐',
@@ -530,7 +531,7 @@ export const translations = {
           '带 Key 的链接等同于 Key 本身，只在用户登录后生成，不要放进公开页面、邮件或社群公告。',
           '一条链接只导入到一个应用。同时支持 Claude Code、Codex 等几个应用时，每个应用放一个按钮。',
           '网页无法判断用户是否装了 CC Switch。按钮旁边常驻一句提示，并附上下载地址。',
-          '接口格式（apiFormat）、自定义图标（iconUrl）和 Pi 供应商需要 CC Switch v4.0.10 及以上。',
+          '接口格式（apiFormat）、自定义图标（iconUrl）和 Pi 供应商需要 CC Switch v4.0.10 及以上；Claude Desktop、MiniMax Code、Kimi Code、DeepSeek Harness、Oh My Pi 需要 v4.0.26，GitHub Copilot CLI 需要 v4.0.29，WorkBuddy 需要 v4.0.38，ZCode 需要 v4.0.44，更早的版本会拒绝导入。',
         ],
       },
       sponsor: {
@@ -799,20 +800,20 @@ export const translations = {
       subtitle: 'One app for providers, routing, usage, sessions, and skills',
       items: [
         {
-          title: 'One App, Sixteen Tools',
-          description: 'Manage providers for Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Antigravity, Oh My Pi, GitHub Copilot CLI, and WorkBuddy from one interface.',
+          title: 'One App, Nineteen Tools',
+          description: 'Manage providers for Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Antigravity, Oh My Pi, GitHub Copilot CLI, WorkBuddy, CodeBuddy CLI, ZCode, and Qoder CLI from one interface.',
         },
         {
           title: 'No More Manual Editing',
-          description: '90+ built-in provider presets, including AWS Bedrock, NVIDIA NIM, and community relays. Pick a preset, enter your key, and switch in one click — no more hand-editing JSON, TOML, YAML, or .env files, and your existing configuration stays intact.',
+          description: '90+ built-in provider presets, including AWS Bedrock, NVIDIA NIM, and community relays. Pick a preset, enter your key, and switch in one click — no more hand-editing JSON, TOML, YAML, or .env files, and your existing configuration stays intact. Official subscriptions switch too: sign in to several Claude, ChatGPT, GitHub Copilot, and other accounts in the Auth Center, then switch cards to switch accounts.',
         },
         {
           title: 'Use GPT in Claude Code, Claude in Codex',
-          description: 'Built-in Local Routing converts between Anthropic, OpenAI, and Gemini API formats automatically, while circuit breakers and failover queues move requests to a backup provider when the primary one fails.',
+          description: 'Direct, Routing, or Aggregation — your choice. Routing converts between Anthropic, OpenAI, and Gemini API formats on your machine and fails over automatically when the primary provider has trouble; Aggregation puts models from several providers into one model list and routes each request by the model you pick.',
         },
         {
           title: 'Centralized MCP, Skills & Prompts',
-          description: 'Add MCP servers and Skills once, then choose which tools to sync them to; prompts are maintained per tool. You can also browse and search each tool\'s session history and copy resume commands.',
+          description: 'Add MCP servers and Skills once, then choose which tools to sync them to; prompts are maintained per tool, and each tool\'s official plugins are managed in the same place. Sessions become readable pages showing what each turn did, which files changed, and which step failed — searchable, exportable, with resume commands to copy.',
         },
         {
           title: 'Usage & Quotas at a Glance',
@@ -820,7 +821,7 @@ export const translations = {
         },
         {
           title: 'Cross-Platform, Open Source & Free',
-          description: 'A native desktop app for Windows, macOS, and Linux, built with Tauri 2. Open source under the MIT license, completely free, and open to contributions and feedback.',
+          description: 'A native desktop app for Windows, macOS, and Linux, built with Tauri 2; the Apps page installs and upgrades your command-line tools in one click. Open source under the MIT license, completely free, and open to contributions and feedback.',
         },
       ],
     },
@@ -938,7 +939,7 @@ export const translations = {
           needsRoute: "Needs routing: {reason}; can't connect directly.",
           openaiChat: 'uses OpenAI Chat API format',
           desktopMapping: 'uses model mapping (Claude Desktop only accepts Claude model names)',
-          workbuddyOnlyOne: 'WorkBuddy can only be signed in to one account at a time. Add another official card to switch.',
+          onlyOneAccount: '{app} can only be signed in to one account at a time. Add another official card to switch.',
         },
         quota: {
           tierLeft: '{label} {value}% left',
@@ -1050,7 +1051,7 @@ export const translations = {
         },
         {
           question: 'Which AI coding tools are supported?',
-          answer: 'CC Switch supports 16 tools. Claude Code, Claude Desktop, Codex, Gemini CLI, and Grok Build are switch-mode tools with one active provider at a time; OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Oh My Pi, and WorkBuddy are coexist-mode tools that can hold several providers at once; Antigravity leaves its config alone — click “Open Terminal” on a provider card to start agy with that provider; GitHub Copilot CLI does both: bring-your-own-model providers coexist, while its official sign-in card only opens a terminal. Supported features (MCP, Skills, Prompts, Local Routing, and more) vary by tool — see “Supported Features by Tool” in the GitHub README.',
+          answer: 'CC Switch supports 19 tools. Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, and Antigravity are switch-mode tools with one active provider at a time, connected directly or through Local Routing; OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Oh My Pi, WorkBuddy, CodeBuddy CLI, ZCode, and Qoder CLI are coexist-mode tools that can hold several providers at once; GitHub Copilot CLI does both: bring-your-own-model providers coexist, while its official sign-in card only opens a terminal. Supported features (MCP, Skills, Prompts, Local Routing, and more) vary by tool — see “Supported Features by Tool” in the GitHub README.',
         },
         {
           question: 'Is my API Key secure?',
@@ -1156,6 +1157,7 @@ export const translations = {
       universalNote: 'Universal build for Apple Silicon and Intel',
       macNotarized: 'macOS builds are code-signed and notarized by Apple',
       brewNote: 'Or install with Homebrew:',
+      aurNote: 'On Arch Linux, you can also install from the AUR:',
       otherPlatformsHint: 'Not your device? Pick another platform below.',
       allPlatforms: 'All platforms',
       recommended: 'Recommended',
@@ -1288,7 +1290,7 @@ export const translations = {
           'A link with a key is as sensitive as the key itself. Generate it only after the user signs in, and never put it on public pages, in emails, or in community posts.',
           'One link imports into one app. If you support Claude Code, Codex, and others, give each app its own button.',
           'A web page cannot tell whether CC Switch is installed. Keep a short hint with a download link next to the button.',
-          'API format (apiFormat), custom icons (iconUrl), and Pi providers need CC Switch v4.0.10 or later.',
+          'API format (apiFormat), custom icons (iconUrl), and Pi providers need CC Switch v4.0.10 or later; Claude Desktop, MiniMax Code, Kimi Code, DeepSeek Harness, and Oh My Pi need v4.0.26, GitHub Copilot CLI v4.0.29, WorkBuddy v4.0.38, and ZCode v4.0.44. Older versions reject the link.',
         ],
       },
       sponsor: {
@@ -1557,20 +1559,20 @@ export const translations = {
       subtitle: 'プロバイダー、ルーティング、使用量、セッション、Skills を1つに',
       items: [
         {
-          title: '1つのアプリで16のツール',
-          description: 'Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Antigravity、Oh My Pi、GitHub Copilot CLI、WorkBuddy のプロバイダーを1つの画面で管理できます。',
+          title: '1つのアプリで19のツール',
+          description: 'Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Antigravity、Oh My Pi、GitHub Copilot CLI、WorkBuddy、CodeBuddy CLI、ZCode、Qoder CLI のプロバイダーを1つの画面で管理できます。',
         },
         {
           title: '手動編集は不要',
-          description: 'AWS Bedrock、NVIDIA NIM、コミュニティリレーなど 90 以上のプロバイダープリセットを内蔵。プリセットを選んでキーを入力すればワンクリックで切り替えられ、JSON、TOML、YAML、.env ファイルを手で編集する必要はありません。既存の設定も失われません。',
+          description: 'AWS Bedrock、NVIDIA NIM、コミュニティリレーなど 90 以上のプロバイダープリセットを内蔵。プリセットを選んでキーを入力すればワンクリックで切り替えられ、JSON、TOML、YAML、.env ファイルを手で編集する必要はありません。既存の設定も失われません。公式サブスクリプションも複数アカウントを切り替えられます。認証センターで Claude、ChatGPT、GitHub Copilot などに複数ログインし、カードを切り替えるだけでアカウントが変わります。',
         },
         {
           title: 'Claude Code で GPT を、Codex で Claude を',
-          description: 'ローカルルーティングを内蔵し、Anthropic、OpenAI、Gemini の API 形式を自動で変換。サーキットブレーカーとフェイルオーバーキューにより、メインのプロバイダーに障害が起きると自動でバックアップへ切り替えます。',
+          description: '直接接続・ルーティング・集約を用途に合わせて選べます。ルーティングは Anthropic、OpenAI、Gemini の API 形式をローカルで自動変換し、メインのプロバイダーに障害が起きると自動でフェイルオーバー。集約は複数プロバイダーのモデルを 1 つのモデル一覧にまとめ、選んだモデルに応じてリクエストを振り分けます。',
         },
         {
           title: 'MCP・Skills・プロンプトを一元管理',
-          description: 'MCP と Skills は一度追加すれば、ツールごとにチェックを入れて同期。プロンプトはツールごとに個別に管理できます。各ツールのセッション履歴の閲覧・検索や、再開コマンドのコピーにも対応します。',
+          description: 'MCP と Skills は一度追加すれば、ツールごとにチェックを入れて同期。プロンプトはツールごとに個別に管理でき、各ツールの公式プラグインも同じ場所で管理できます。セッション記録は読みやすいページに整理され、各ターンで何をしたか、どのファイルを変更したか、どこで失敗したかがひと目でわかります。検索・エクスポートや再開コマンドのコピーにも対応します。',
         },
         {
           title: '使用量とクォータをひと目で確認',
@@ -1578,7 +1580,7 @@ export const translations = {
         },
         {
           title: 'クロスプラットフォーム、オープンソースで無料',
-          description: 'Tauri 2 で構築されたネイティブデスクトップアプリで、Windows、macOS、Linux に対応。MIT ライセンスのオープンソースで完全無料。コードの貢献やフィードバックも歓迎します。',
+          description: 'Tauri 2 で構築されたネイティブデスクトップアプリで、Windows、macOS、Linux に対応。「アプリ」ページから各コマンドラインツールをワンクリックでインストール・アップグレードできます。MIT ライセンスのオープンソースで完全無料。コードの貢献やフィードバックも歓迎します。',
         },
       ],
     },
@@ -1696,7 +1698,7 @@ export const translations = {
           needsRoute: 'ルーティングが必要：{reason}。直接接続はできません。',
           openaiChat: 'OpenAI Chat API フォーマットを使用しており',
           desktopMapping: 'モデルマッピングを使っており（Claude Desktop は Claude のモデル名しか受け付けません）',
-          workbuddyOnlyOne: 'WorkBuddy は同時に 1 つのアカウントにしかログインできません。別の公式カードを追加すると切り替わります。',
+          onlyOneAccount: '{app} は同時に 1 つのアカウントにしかログインできません。別の公式カードを追加すると切り替わります。',
         },
         quota: {
           tierLeft: '{label} 残り {value}%',
@@ -1808,7 +1810,7 @@ export const translations = {
         },
         {
           question: 'どの AI コーディングツールに対応していますか？',
-          answer: '16 のツールに対応しています。Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build は切り替え型で、同時に有効にできるプロバイダーは 1 つです。OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Oh My Pi、WorkBuddy は共存型で、複数のプロバイダーを同時に追加できます。Antigravity は設定を書き換えず、プロバイダーカードの「ターミナルを開く」から、そのプロバイダーで agy を起動します。GitHub Copilot CLI は両方の形を持ち、独自モデルのプロバイダーは共存型で追加でき、公式ログインカードはターミナルを開くだけです。対応機能（MCP、Skills、プロンプト、ローカルルーティングなど）はツールごとに異なります。詳しくは GitHub README の「ツール別の対応機能」をご覧ください。',
+          answer: '19 のツールに対応しています。Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、Antigravity は切り替え型で、同時に有効にできるプロバイダーは 1 つです。直接接続のほか、ローカルルーティング経由でも使えます。OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Oh My Pi、WorkBuddy、CodeBuddy CLI、ZCode、Qoder CLI は共存型で、複数のプロバイダーを同時に追加できます。GitHub Copilot CLI は両方の形を持ち、独自モデルのプロバイダーは共存型で追加でき、公式ログインカードはターミナルを開くだけです。対応機能（MCP、Skills、プロンプト、ローカルルーティングなど）はツールごとに異なります。詳しくは GitHub README の「ツール別の対応機能」をご覧ください。',
         },
         {
           question: 'API キーは安全ですか？',
@@ -1914,6 +1916,7 @@ export const translations = {
       universalNote: 'Apple Silicon と Intel の両方に対応（Universal）',
       macNotarized: 'macOS 版は Apple のコード署名と公証を取得済みです',
       brewNote: 'Homebrew でもインストールできます：',
+      aurNote: 'Arch Linux では AUR からもインストールできます：',
       otherPlatformsHint: 'お使いのデバイスではありませんか？下から他のプラットフォームを選べます。',
       allPlatforms: 'すべてのプラットフォーム',
       recommended: 'おすすめ',
@@ -2046,7 +2049,7 @@ export const translations = {
           'キー入りのリンクはキーそのものと同じ扱いです。ユーザーのログイン後にだけ生成し、公開ページ、メール、コミュニティへの告知には載せないでください。',
           '1 つのリンクでインポートできるアプリは 1 つです。Claude Code や Codex など複数に対応する場合は、アプリごとにボタンを用意してください。',
           'Web ページからは CC Switch がインストール済みかどうか判別できません。ボタンの横に短い案内とダウンロードリンクを常に表示してください。',
-          'API 形式（apiFormat）、独自アイコン（iconUrl）、Pi プロバイダーには CC Switch v4.0.10 以降が必要です。',
+          'API 形式（apiFormat）、独自アイコン（iconUrl）、Pi プロバイダーには CC Switch v4.0.10 以降が必要です。Claude Desktop、MiniMax Code、Kimi Code、DeepSeek Harness、Oh My Pi は v4.0.26、GitHub Copilot CLI は v4.0.29、WorkBuddy は v4.0.38、ZCode は v4.0.44 以降が必要で、それより古いバージョンではインポートを拒否します。',
         ],
       },
       sponsor: {

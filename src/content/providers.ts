@@ -1,4 +1,5 @@
 import anthropicIcon from '@/assets/icons/anthropic.svg';
+import codebuddyIconSvg from '@/assets/icons/codebuddy.svg?raw';
 import anthropicIconSvg from '@/assets/icons/anthropic.svg?raw';
 import deepseekIcon from '@/assets/icons/deepseek.svg';
 import copilotIconSvg from '@/assets/icons/githubcopilot.svg?raw';
@@ -13,6 +14,7 @@ import openaiIcon from '@/assets/icons/openai.svg';
 import openaiIconSvg from '@/assets/icons/openai.svg?raw';
 import openRouterIcon from '@/assets/icons/openrouter.svg';
 import openRouterIconSvg from '@/assets/icons/openrouter.svg?raw';
+import qoderIconSvg from '@/assets/icons/qoder.svg?raw';
 import packyCodeIcon from '@/assets/icons/packycode.svg';
 import packyCodeIconSvg from '@/assets/icons/packycode.svg?raw';
 import aicodemirrorIcon from '@/assets/icons/sponsors/aicodemirror.svg';
@@ -23,6 +25,7 @@ import patewayIcon from '@/assets/icons/sponsors/pateway.jpg';
 import zhipuIcon from '@/assets/icons/zhipu.svg';
 import workbuddyIcon from '@/assets/icons/workbuddy.svg';
 import zhipuIconSvg from '@/assets/icons/zhipu.svg?raw';
+import zcodeIcon from '@/assets/icons/zcode.png';
 import { sponsors, type LocalizedText } from '@/content/sponsors';
 
 export interface Provider {
@@ -82,9 +85,9 @@ const KIMI_CODE_HREF: LocalizedText = {
   ja: 'https://www.kimi.ai/code?aff=cc-switch',
 };
 
-// Demo cards mirror the app's preset order: the tool's own official provider,
-// then Kimi (prime partner), then the top-ranked sponsors from the README;
-// OpenRouter closes every list for overseas visitors.
+// Demo cards stand for providers the user has already added, so their order is the user's own
+// (the app's preset picker sorts by display name). By convention: the tool's own official
+// provider, then Kimi, then sponsors from the README; OpenRouter closes every list.
 export const claudeProviders: Provider[] = [
   {
     icon: anthropicIcon,
@@ -181,7 +184,7 @@ export const claudeDesktopProviders: Provider[] = [
     iconColor: '#D4915D',
     name: 'Claude Desktop Official',
     official: true,
-    subtitle: 'https://claude.ai/download',
+    subtitle: 'https://claude.com/download',
     isUrl: true,
     isSvgUrl: true,
   },
@@ -700,7 +703,7 @@ export const kimiCodeProviders: Provider[] = [
     iconColor: 'currentColor',
     name: 'Kimi Official',
     official: true,
-    subtitle: 'https://www.kimi.com/code',
+    subtitle: 'https://www.kimi.com',
     href: KIMI_CODE_HREF,
     time: '2',
     quota: {
@@ -725,7 +728,8 @@ export const kimiCodeProviders: Provider[] = [
   ...piProviders.filter((provider) => provider.name === 'OpenRouter'),
 ];
 
-// Antigravity takes the Gemini presets: third-party addresses must speak the Gemini API.
+// Antigravity takes the Gemini presets: CC Switch writes the card into agy's Enterprise Gateway
+// (genai or openai protocol), one provider at a time, like Gemini CLI.
 export const agyProviders: Provider[] = geminiProviders;
 
 // Oh My Pi reuses Pi's provider form and presets.
@@ -798,6 +802,108 @@ export const workbuddyProviders: Provider[] = [
     { zh: 'acme-team · 团队版', en: 'acme-team · Team', ja: 'acme-team · チーム版' },
     { zh: '积分 剩余 8,600 / 10,000', en: 'Credits 8,600 / 10,000 left', ja: 'クレジット 残り 8,600 / 10,000' },
   ),
+  ...piProviders,
+];
+
+// Official account cards (CodeBuddy, Qoder): one card per saved account; only the signed-in one
+// is in Added, and adding another swaps the login. Neither writes the account into models.json.
+const accountCard = (
+  name: string,
+  icon: Pick<Provider, 'icon' | 'iconSvg' | 'iconColor'>,
+  subtitle: string,
+  caption: LocalizedText,
+): Provider => ({
+  ...icon,
+  iconBg: 'bg-slate-500/20',
+  name,
+  official: true,
+  subtitle,
+  caption,
+  isUrl: true,
+  isSvgUrl: true,
+});
+
+const deepseekProvider: Provider = {
+  icon: deepseekIcon,
+  iconBg: 'bg-blue-500/15',
+  name: 'DeepSeek',
+  subtitle: 'https://platform.deepseek.com',
+  isUrl: true,
+  isSvgUrl: true,
+};
+
+// CodeBuddy CLI: its official account cards, then its own small preset list (models.json).
+export const CODEBUDDY_OFFICIAL = ['CodeBuddy', 'CodeBuddy · Acme'];
+const codebuddyIcon = { icon: '', iconSvg: codebuddyIconSvg, iconColor: 'currentColor' };
+export const codebuddyProviders: Provider[] = [
+  accountCard(CODEBUDDY_OFFICIAL[0], codebuddyIcon, 'https://www.codebuddy.ai', {
+    zh: 'cb-dev · 个人版',
+    en: 'cb-dev · Personal',
+    ja: 'cb-dev · 個人版',
+  }),
+  accountCard(CODEBUDDY_OFFICIAL[1], codebuddyIcon, 'https://www.codebuddy.ai', {
+    zh: 'acme-team · 团队版',
+    en: 'acme-team · Team',
+    ja: 'acme-team · チーム版',
+  }),
+  deepseekProvider,
+];
+
+// ZCode: its own preset list, written as rules in provider_config.json.
+export const zcodeProviders: Provider[] = [
+  {
+    icon: zcodeIcon,
+    iconBg: 'bg-violet-500/15',
+    name: 'Z.ai API Key',
+    subtitle: 'https://z.ai',
+    isUrl: true,
+    isSvgUrl: true,
+  },
+  {
+    icon: zhipuIcon,
+    iconSvg: zhipuIconSvg,
+    iconBg: 'bg-blue-500/20',
+    iconColor: '#0F62FE',
+    name: 'BigModel API Key',
+    subtitle: 'https://open.bigmodel.cn',
+    isUrl: true,
+    isSvgUrl: true,
+  },
+  {
+    icon: kimiIcon,
+    iconSvg: kimiIconSvg,
+    iconBg: 'bg-slate-500/20',
+    iconColor: 'currentColor',
+    name: 'Moonshot Kimi',
+    subtitle: 'https://platform.moonshot.cn',
+    isUrl: true,
+    isSvgUrl: true,
+  },
+  deepseekProvider,
+  {
+    icon: minimaxIcon,
+    iconBg: 'bg-rose-500/20',
+    name: 'MiniMax',
+    subtitle: 'https://platform.minimaxi.com',
+    isUrl: true,
+    isSvgUrl: true,
+  },
+];
+
+// Qoder CLI: one official card per account (switching accounts = adding another), then Pi's presets.
+export const QODER_OFFICIAL = ['Qoder', 'Qoder · Acme'];
+const qoderIcon = { icon: '', iconSvg: qoderIconSvg, iconColor: 'currentColor' };
+export const qoderProviders: Provider[] = [
+  accountCard(QODER_OFFICIAL[0], qoderIcon, 'https://qoder.com', {
+    zh: 'qd-dev · Pro',
+    en: 'qd-dev · Pro',
+    ja: 'qd-dev · Pro',
+  }),
+  accountCard(QODER_OFFICIAL[1], qoderIcon, 'https://qoder.com', {
+    zh: 'acme-team · 团队版',
+    en: 'acme-team · Teams',
+    ja: 'acme-team · チーム版',
+  }),
   ...piProviders,
 ];
 

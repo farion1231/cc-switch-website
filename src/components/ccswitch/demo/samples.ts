@@ -22,6 +22,9 @@ export const MATRIX_APPS: AppId[] = [
   'omp',
   'copilot',
   'workbuddy',
+  'codebuddy',
+  'zcode',
+  'qoder',
 ];
 
 export interface SampleMcp {
@@ -152,6 +155,9 @@ export const PROMPT_APPS: AppId[] = [
   'omp',
   'copilot',
   'workbuddy',
+  'codebuddy',
+  'zcode',
+  'qoder',
 ];
 
 export const PROMPT_TARGET: Record<string, { file: string; path: string }> = {
@@ -171,6 +177,10 @@ export const PROMPT_TARGET: Record<string, { file: string; path: string }> = {
   copilot: { file: 'copilot-instructions.md', path: '~/.copilot/copilot-instructions.md' },
   // The signed-in account's folder; WorkBuddy injects it as the user's instructions.
   workbuddy: { file: 'MEMORY.md', path: '~/.workbuddy/user-1024-personal/MEMORY.md' },
+  codebuddy: { file: 'CODEBUDDY.md', path: '~/.codebuddy/CODEBUDDY.md' },
+  zcode: { file: 'AGENTS.md', path: '~/.zcode/AGENTS.md' },
+  // The edition picked in Settings (international ~/.qoder, China ~/.qoder-cn).
+  qoder: { file: 'AGENTS.md', path: '~/.qoder/AGENTS.md' },
 };
 
 export interface SamplePrompt {
@@ -267,6 +277,9 @@ export const PROMPTS: Record<string, { items: SamplePrompt[]; enabled: string | 
   dsh: { enabled: 'team', items: [{ id: 'team', ...P.team, size: '718 B', updated: day(11, 2, 'Nov') }] },
   copilot: { enabled: null, items: [{ id: 'team', ...P.team, size: '718 B', updated: day(11, 9, 'Nov') }] },
   workbuddy: { enabled: 'chinese', items: [{ id: 'chinese', ...P.chinese, size: '113 B', updated: day(11, 11, 'Nov') }] },
+  codebuddy: { enabled: 'team', items: [{ id: 'team', ...P.team, size: '718 B', updated: day(11, 20, 'Nov') }] },
+  zcode: { enabled: null, items: [{ id: 'team', ...P.team, size: '718 B', updated: day(11, 25, 'Nov') }] },
+  qoder: { enabled: 'team', items: [{ id: 'team', ...P.team, size: '718 B', updated: day(12, 1, 'Dec') }] },
 };
 
 /* ---------- Sessions ---------- */
@@ -288,6 +301,9 @@ export const SESSION_APPS: AppId[] = [
   'agy',
   'copilot',
   'workbuddy',
+  'codebuddy',
+  'zcode',
+  'qoder',
 ];
 
 export type Bucket = 'today' | 'yesterday' | 'thisWeek' | 'earlier';
@@ -606,7 +622,7 @@ export interface SampleAccount {
   usedBy?: number;
   /** Claude subscription plan shown first in the details. */
   plan?: string;
-  /** WorkBuddy plan, localized as the app does (authCenter.workbuddy.plan.*). */
+  /** WorkBuddy / CodeBuddy / Qoder plan, localized as the app does. */
   planText?: L;
   /** Kimi sign-in region, and whether it is Kimi Code's own login. */
   region?: 'mainland-cn' | 'global';
@@ -630,7 +646,17 @@ export interface SampleAccount {
 }
 
 /** Auth Center groups, in the app's order (AuthCenterPanel). */
-export type AuthService = 'claude' | 'copilot' | 'chatgpt' | 'xai' | 'kimi' | 'dsh' | 'agy' | 'workbuddy';
+export type AuthService =
+  | 'claude'
+  | 'copilot'
+  | 'chatgpt'
+  | 'xai'
+  | 'kimi'
+  | 'dsh'
+  | 'agy'
+  | 'workbuddy'
+  | 'codebuddy'
+  | 'qoder';
 
 export const ACCOUNTS: Record<AuthService, SampleAccount[]> = {
   claude: [
@@ -770,6 +796,40 @@ export const ACCOUNTS: Record<AuthService, SampleAccount[]> = {
       checkedMinutesAgo: 9,
     },
   ],
+  codebuddy: [
+    {
+      login: 'cb-dev',
+      planText: { zh: '个人版', en: 'Personal', ja: '個人版' },
+      signedIn: { zh: '11月20日', en: 'Nov 20', ja: '11月20日' },
+      isDefault: true,
+      quota: [],
+      checkedMinutesAgo: 2,
+    },
+    {
+      login: 'acme-team',
+      planText: { zh: '团队版', en: 'Team', ja: 'チーム版' },
+      signedIn: { zh: '11月22日', en: 'Nov 22', ja: '11月22日' },
+      quota: [],
+      checkedMinutesAgo: 7,
+    },
+  ],
+  qoder: [
+    {
+      login: 'qd-dev',
+      planText: { zh: 'Pro', en: 'Pro', ja: 'Pro' },
+      signedIn: { zh: '12月1日', en: 'Dec 1', ja: '12月1日' },
+      isDefault: true,
+      quota: [],
+      checkedMinutesAgo: 3,
+    },
+    {
+      login: 'acme-team',
+      planText: { zh: '团队版', en: 'Teams', ja: 'チーム版' },
+      signedIn: { zh: '12月3日', en: 'Dec 3', ja: '12月3日' },
+      quota: [],
+      checkedMinutesAgo: 8,
+    },
+  ],
 };
 
 /* ---------- Apps ---------- */
@@ -810,4 +870,7 @@ export const TOOLS: SampleTool[] = [
   { app: 'omp', source: 'npm', path: '~/.npm-global/bin/omp', version: '0.12.3' },
   { app: 'copilot', installHint: 'npm' },
   { app: 'workbuddy' },
+  { app: 'codebuddy', source: 'npm', path: '~/.npm-global/bin/codebuddy', version: '2.18.0' },
+  { app: 'zcode' },
+  { app: 'qoder', installHint: 'npm' },
 ];

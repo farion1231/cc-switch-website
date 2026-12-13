@@ -9,9 +9,10 @@ import { TOOLS, type SampleTool } from './samples';
 import { useShell } from './shellContext';
 
 /** Desktop apps can't be installed or upgraded here; CC Switch only connects to their config. */
-const DESKTOP_HELP: Partial<Record<AppId, 'desktopHelp' | 'workbuddyHelp'>> = {
+const DESKTOP_HELP: Partial<Record<AppId, 'desktopHelp' | 'workbuddyHelp' | 'zcodeHelp'>> = {
   'claude-desktop': 'desktopHelp',
   workbuddy: 'workbuddyHelp',
+  zcode: 'zcodeHelp',
 };
 
 export function AppsPage() {

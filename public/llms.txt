@@ -6,15 +6,18 @@ Official source repository: https://github.com/farion1231/cc-switch
 
 ccswitch.io is the only official website of CC Switch. Other domains using the CC Switch name are not affiliated with the project.
 
-CC Switch is a free, open source (MIT) desktop app for Windows, macOS, and Linux that manages AI coding tools from one place. It supports 16 tools: Claude Code, Claude Desktop, Codex, Gemini CLI, and Grok Build (switch mode, one active provider at a time); OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Oh My Pi, and WorkBuddy (coexist mode, several providers at once); Antigravity (each provider card opens a terminal running agy with that provider); and GitHub Copilot CLI (bring-your-own-model providers coexist; its official sign-in card opens a terminal).
+CC Switch is a free, open source (MIT) desktop app for Windows, macOS, and Linux that manages AI coding tools from one place. It supports 19 tools: Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, and Antigravity (switch mode, one active provider at a time, connected directly or through Local Routing); OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Oh My Pi, WorkBuddy, CodeBuddy CLI, ZCode, and Qoder CLI (coexist mode, several providers at once); and GitHub Copilot CLI (bring-your-own-model providers coexist; its official sign-in card opens a terminal).
 
 Core capabilities:
 
 - Provider management with 90+ presets, one-click switching, and custom configurations
 - Local Routing that converts between Anthropic, OpenAI, and Gemini API formats (for example, GPT in Claude Code or Claude in Codex), with automatic failover, circuit breakers, and request logs
-- MCP servers and Skills added once and synced to the tools you choose; prompts managed per tool (CLAUDE.md / AGENTS.md / GEMINI.md). Supported features vary by tool
+- Aggregation (Claude Code, Claude Desktop, Codex, Antigravity): several providers' models in one model list, with each request routed by the model you pick
+- Auth Center: sign in to several official accounts (Claude, ChatGPT, GitHub Copilot, xAI, Kimi, Antigravity, WorkBuddy, CodeBuddy, Qoder, and more) and switch accounts by switching provider cards
+- MCP servers and Skills added once and synced to the tools you choose; prompts managed per tool (CLAUDE.md / AGENTS.md / GEMINI.md); each tool's official plugins managed in one place. Supported features vary by tool
 - Usage and cost tracking from session logs, even without Local Routing, plus subscription quota and balance on provider cards and the tray
-- Session history browsing and search, projects that switch a whole setup at once (Claude Code, Claude Desktop, and Codex), and WebDAV / S3 cloud sync
+- Readable session pages (each turn summarized, with outline, search, and Markdown export), projects that switch a whole setup at once (Claude Code, Claude Desktop, and Codex), and WebDAV / S3 cloud sync
+- An Apps page that installs and upgrades the command-line tools in one click
 
 Important links:
 

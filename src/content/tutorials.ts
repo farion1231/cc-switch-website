@@ -122,7 +122,7 @@ export const tutorials: Tutorial[] = [
     },
     author: { name: 'CC Switch Team', url: 'https://github.com/farion1231/cc-switch/blob/main/docs/guides/aggregation-mode-guide-zh.md' },
     date: '2026-10-09',
-    updated: '2026-10-10',
+    updated: '2026-12-08',
     category: 'practice',
     source: 'official',
     readMinutes: 12,
@@ -245,9 +245,9 @@ export const tutorials: Tutorial[] = [
       ja: 'サードパーティ API 利用時に Codex の公式機能を保持する',
     },
     summary: {
-      zh: '官方配置攻略：先完成 Codex 官方登录，再开启 Codex 应用增强，让官方登录态留在 auth.json，同时把模型流量切到 DeepSeek、Kimi、GLM、MiniMax 等第三方 API。',
-      en: 'Official setup guide for signing in to Codex first, enabling Codex App Enhancements, preserving official auth.json state, and routing model traffic to third-party APIs such as DeepSeek, Kimi, GLM, and MiniMax.',
-      ja: 'Codex に公式ログインしたあと Codex アプリ拡張を有効化し、auth.json の公式ログイン状態を保持しながら、モデル通信を DeepSeek / Kimi / GLM / MiniMax などのサードパーティ API に切り替える公式ガイドです。',
+      zh: '官方配置攻略：先完成 Codex 官方登录，再在「设置 → 应用配置 → Codex」打开「非接管切换时保留官方登录」，让官方登录态留在 auth.json，同时把模型流量切到 DeepSeek、Kimi、GLM、MiniMax 等第三方 API。',
+      en: 'Official setup guide for signing in to Codex first, turning on “Keep official login for direct switches” in Settings → App config → Codex, preserving official auth.json state, and routing model traffic to third-party APIs such as DeepSeek, Kimi, GLM, and MiniMax.',
+      ja: 'Codex に公式ログインしたあと「設定 → アプリ設定 → Codex」で「直接切替時に公式ログインを保持」をオンにし、auth.json の公式ログイン状態を保持しながら、モデル通信を DeepSeek / Kimi / GLM / MiniMax などのサードパーティ API に切り替える公式ガイドです。',
     },
     author: { name: 'CC Switch Team', url: 'https://github.com/farion1231/cc-switch/blob/main/docs/guides/codex-official-auth-preservation-guide-zh.md' },
     date: '2026-06-01',
@@ -464,9 +464,9 @@ export const tutorials: Tutorial[] = [
       ja: 'CC Switch で複数の公式 Codex サブスクリプションを素早く切り替える',
     },
     summary: {
-      zh: 'Jason Young 的实操帖：添加多个 OpenAI 官方供应商，配合 Codex /logout 获取不同账号的 access token，在多个 Plus 订阅之间快速切换。',
-      en: 'A hands-on post by Jason Young: add multiple official OpenAI providers, use Codex /logout to capture access tokens for different accounts, and switch between multiple Plus subscriptions.',
-      ja: 'Jason Young による実践メモ。複数の OpenAI 公式プロバイダーを追加し、Codex /logout で別アカウントの access token を取得して、複数の Plus サブスクリプションを切り替えます。',
+      zh: '（旧方法，现在可直接在授权中心登录多个 ChatGPT 账号）Jason Young 的实操帖：添加多个 OpenAI 官方供应商，配合 Codex /logout 获取不同账号的 access token，在多个 Plus 订阅之间快速切换。',
+      en: '(Older method — you can now sign in to several ChatGPT accounts in the Auth Center.) A hands-on post by Jason Young: add multiple official OpenAI providers, use Codex /logout to capture access tokens for different accounts, and switch between multiple Plus subscriptions.',
+      ja: '（旧来の方法です。現在は認証センターで複数の ChatGPT アカウントにログインできます）Jason Young による実践メモ。複数の OpenAI 公式プロバイダーを追加し、Codex /logout で別アカウントの access token を取得して、複数の Plus サブスクリプションを切り替えます。',
     },
     author: { name: 'Jason Young', url: 'https://x.com/Jason_Young1231' },
     date: '2025-11-06',
@@ -479,7 +479,6 @@ export const tutorials: Tutorial[] = [
       { ...tutorialIcons.codex, alt: 'Codex account 1' },
       { ...tutorialIcons.codex, alt: 'Codex account 2' },
     ],
-    featured: true,
   },
 ];
 

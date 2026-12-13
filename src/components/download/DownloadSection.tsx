@@ -21,6 +21,7 @@ import {
 } from '@/lib/downloads';
 
 const HOMEBREW_COMMAND = 'brew install --cask cc-switch';
+const AUR_COMMAND = 'paru -S cc-switch-bin';
 
 const PLATFORM_ORDER: readonly DownloadPlatform[] = ['macos', 'windows', 'linux'];
 
@@ -102,7 +103,13 @@ function PrimaryDownload({
         <p className="text-sm text-muted-foreground">{t.downloadPage.windowsArchHint}</p>
       )}
       {platform === 'linux' && (
-        <p className="max-w-xl text-center text-sm text-muted-foreground">{t.downloadPage.linuxRequirement}</p>
+        <div className="flex flex-col items-center gap-2 text-sm text-muted-foreground">
+          <p className="max-w-xl text-center">{t.downloadPage.linuxRequirement}</p>
+          <p className="flex flex-wrap items-center justify-center gap-2">
+            {t.downloadPage.aurNote}
+            <code className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-foreground">{AUR_COMMAND}</code>
+          </p>
+        </div>
       )}
 
       <p className="text-xs text-muted-foreground/80">{t.downloadPage.otherPlatformsHint}</p>

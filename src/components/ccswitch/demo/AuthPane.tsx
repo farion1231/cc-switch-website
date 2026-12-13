@@ -4,11 +4,13 @@ import { cn } from '@/lib/utils';
 import { useLanguage } from '@/i18n/useLanguage';
 import antigravityIcon from '@/assets/icons/antigravity.svg';
 import claudeIcon from '@/assets/icons/claude.svg';
+import codebuddyIconSvg from '@/assets/icons/codebuddy.svg?raw';
 import copilotIconSvg from '@/assets/icons/githubcopilot.svg?raw';
 import deepseekIcon from '@/assets/icons/deepseek.svg';
 import kimiCodeIconSvg from '@/assets/icons/kimi-code.svg?raw';
 import openaiIconSvg from '@/assets/icons/openai.svg?raw';
 import grokIconSvg from '@/assets/icons/grok.svg?raw';
+import qoderIconSvg from '@/assets/icons/qoder.svg?raw';
 import workbuddyIcon from '@/assets/icons/workbuddy.svg';
 import { InlineSvgIcon } from '@/components/ccswitch/InlineSvgIcon';
 import { fill } from './apps';
@@ -23,15 +25,16 @@ interface ServiceDef {
   icon: { svg: string } | { src: string };
   /**
    * Device code shown in the card (Copilot / ChatGPT / xAI / Kimi), a browser sign-in page
-   * (Claude / DeepSeek / Antigravity), or WorkBuddy's: CC Switch can't sign in for it and only
-   * saves the account the desktop app is signed in with.
+   * (Claude / DeepSeek / Antigravity / Qoder), a terminal running the CLI's own login (CodeBuddy),
+   * or WorkBuddy's: CC Switch can't sign in for it and only saves the account the desktop app is
+   * signed in with.
    */
-  login: 'device' | 'browser' | 'import';
+  login: 'device' | 'browser' | 'terminal' | 'import';
   /** Picked before signing in: Copilot's deployment, Kimi's region. */
   chooser?: 'copilot' | 'kimi';
 }
 
-/** AuthCenterPanel order; Antigravity only exists on macOS in the app. */
+/** AuthCenterPanel order; Antigravity's group shows on macOS and Windows in the app. */
 const SERVICES: ServiceDef[] = [
   { id: 'claude', name: 'Claude', icon: { src: claudeIcon }, login: 'browser' },
   { id: 'copilot', name: 'GitHub Copilot', icon: { svg: copilotIconSvg }, login: 'device', chooser: 'copilot' },
@@ -41,10 +44,12 @@ const SERVICES: ServiceDef[] = [
   { id: 'dsh', name: 'DeepSeek Harness', icon: { src: deepseekIcon }, login: 'browser' },
   { id: 'agy', name: 'Antigravity', icon: { src: antigravityIcon }, login: 'browser' },
   { id: 'workbuddy', name: 'WorkBuddy', icon: { src: workbuddyIcon }, login: 'import' },
+  { id: 'codebuddy', name: 'CodeBuddy', icon: { svg: codebuddyIconSvg }, login: 'terminal' },
+  { id: 'qoder', name: 'Qoder', icon: { svg: qoderIconSvg }, login: 'browser' },
 ];
 
 /** Groups with one account at a time in use ("Default", "Kimi in use", "In use by WorkBuddy"). */
-const HAS_DEFAULT: AuthService[] = ['copilot', 'chatgpt', 'xai', 'kimi', 'agy', 'workbuddy'];
+const HAS_DEFAULT: AuthService[] = ['copilot', 'chatgpt', 'xai', 'kimi', 'agy', 'workbuddy', 'codebuddy', 'qoder'];
 
 /** The account a finished demo sign-in adds to each group. */
 const NEW_ACCOUNT: Record<AuthService, Omit<SampleAccount, 'signedIn' | 'checkedMinutesAgo'>> = {
@@ -60,6 +65,8 @@ const NEW_ACCOUNT: Record<AuthService, Omit<SampleAccount, 'signedIn' | 'checked
     quota: [],
   },
   workbuddy: { login: 'wb-new', planText: { zh: '免费版', en: 'Free', ja: '無料版' }, points: { remaining: 500, total: 500 }, quota: [] },
+  codebuddy: { login: 'cb-new', planText: { zh: '个人版', en: 'Personal', ja: '個人版' }, quota: [] },
+  qoder: { login: 'qd-new', planText: { zh: 'Free', en: 'Free', ja: 'Free' }, quota: [] },
   agy: {
     login: 'me@gmail.com',
     quota: [
@@ -172,6 +179,8 @@ function ServiceCard({ service, openBrowser }: { service: ServiceDef; openBrowse
     dsh: a.dshHelp,
     agy: a.agyHelp,
     workbuddy: a.workbuddyHelp,
+    codebuddy: a.codebuddyHelp,
+    qoder: a.qoderHelp,
   }[service.id];
   const emptyText = {
     claude: a.claudeEmpty,
@@ -179,7 +188,9 @@ function ServiceCard({ service, openBrowser }: { service: ServiceDef; openBrowse
     dsh: a.dshEmpty,
     agy: a.agyEmpty,
     workbuddy: a.workbuddyEmpty,
-  }[service.id as 'claude' | 'kimi' | 'dsh' | 'agy' | 'workbuddy'] ?? fill(a.empty, { service: service.name });
+    codebuddy: a.codebuddyEmpty,
+    qoder: a.qoderEmpty,
+  }[service.id as 'claude' | 'kimi' | 'dsh' | 'agy' | 'workbuddy' | 'codebuddy' | 'qoder'] ?? fill(a.empty, { service: service.name });
 
   function addAccount() {
     setAccounts((current) => [
@@ -224,6 +235,7 @@ function ServiceCard({ service, openBrowser }: { service: ServiceDef; openBrowse
   const setDefault = (login: string) => {
     setAccounts((current) => current.map((other) => ({ ...other, isDefault: other.login === login })));
     if (service.id === 'agy') toast({ text: a.agySwitched });
+    if (service.id === 'qoder') toast({ text: a.qoderSwitched });
     if (service.id === 'workbuddy') toast({ text: fill(a.workbuddySwitched, { name: login }) });
   };
 
@@ -277,7 +289,9 @@ function ServiceCard({ service, openBrowser }: { service: ServiceDef; openBrowse
               {p.common.cancel}
             </Btn>
           </div>
-          {service.login === 'browser' ? (
+          {service.login === 'terminal' ? (
+            <div className="text-xs text-[var(--app-fg2)]">{a.codebuddyPending}</div>
+          ) : service.login === 'browser' ? (
             <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--app-fg2)]">
               <span className="min-w-0 flex-1">{openBrowser ? fill(a.browserNote, { service: service.name }) : a.linkNote}</span>
               {openBrowser ? (
@@ -367,7 +381,7 @@ function AccountRow({
           ? [fill(a.addedOn, { date: signedIn })]
           : service === 'dsh'
             ? [account.contact, a.dshShared]
-            : service === 'workbuddy'
+            : service === 'workbuddy' || service === 'codebuddy' || service === 'qoder'
               ? [account.planText?.[language], fill(a.workbuddyAddedOn, { date: signedIn })]
               : [account.host, fill(a.signedInOn, { date: signedIn }), fill(a.usedBy, { count: account.usedBy ?? 0 })];
   const meta = details.filter(Boolean).join(' · ');
@@ -375,12 +389,16 @@ function AccountRow({
     kimi: a.kimiCurrent,
     agy: a.agyCurrent,
     workbuddy: a.workbuddyCurrent,
-  }[service as 'kimi' | 'agy' | 'workbuddy'] ?? a.default;
+    codebuddy: a.codebuddyCurrent,
+    qoder: a.qoderCurrent,
+  }[service as 'kimi' | 'agy' | 'workbuddy' | 'codebuddy' | 'qoder'] ?? a.default;
   const setDefaultLabel = {
     kimi: a.kimiUseAccount,
     agy: a.agySwitchTo,
     workbuddy: a.workbuddySwitchTo,
-  }[service as 'kimi' | 'agy' | 'workbuddy'] ?? a.setDefault;
+    codebuddy: a.codebuddySwitchTo,
+    qoder: a.qoderSwitchTo,
+  }[service as 'kimi' | 'agy' | 'workbuddy' | 'codebuddy' | 'qoder'] ?? a.setDefault;
   // Claude and DeepSeek have no default account; Copilot can't sign in again; Claude, DeepSeek and
   // WorkBuddy only offer it once the sign-in has expired.
   const canSetDefault = HAS_DEFAULT.includes(service) && !account.isDefault && !account.needsReauth;
