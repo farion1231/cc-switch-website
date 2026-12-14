@@ -26,6 +26,7 @@ const docPathMap: Record<string, Record<string, string>> = {
     skills: '3-extensions/3.3-skills.md',
     sessions: '3-extensions/3.4-sessions.md',
     workspace: '3-extensions/3.5-workspace.md',
+    plugins: '3-extensions/3.6-plugins.md',
   },
   proxy: {
     default: '4-proxy/4.1-service.md',

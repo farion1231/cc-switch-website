@@ -34,7 +34,7 @@ const docSections = [
   },
   {
     id: 'extensions',
-    items: ['mcp', 'prompts', 'skills', 'sessions', 'workspace'],
+    items: ['mcp', 'prompts', 'skills', 'sessions', 'workspace', 'plugins'],
   },
   {
     id: 'proxy',

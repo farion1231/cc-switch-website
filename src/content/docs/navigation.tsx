@@ -47,6 +47,7 @@ export const defaultDocSections: DocSection[] = [
       { id: 'skills', title: 'Skills 技能' },
       { id: 'sessions', title: '会话管理器' },
       { id: 'workspace', title: '工作区与记忆' },
+      { id: 'plugins', title: '插件管理' },
     ],
   },
   {
