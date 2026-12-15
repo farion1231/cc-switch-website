@@ -17,7 +17,6 @@ import dmxZhIcon from '@/assets/icons/sponsors/dmx-zh.jpeg';
 import dmxEnIcon from '@/assets/icons/sponsors/dmx-en.jpg';
 import ucloudIcon from '@/assets/icons/sponsors/ucloud.svg';
 import crazyrouterIcon from '@/assets/icons/sponsors/crazyrouter.svg';
-import rightcodeIcon from '@/assets/icons/sponsors/rightcode.svg';
 import sssaicodeIcon from '@/assets/icons/sponsors/sssaicode.svg';
 import micuIcon from '@/assets/icons/sponsors/micu.svg';
 import claudecnIcon from '@/assets/icons/sponsors/claudecn.png';
@@ -131,7 +130,6 @@ const sponsorDisplayOrder = [
   'sssaicode',
   'soleapi',
   'micu',
-  'rightcode',
   'cubence',
   'crazyrouter',
   'dmxapi',
@@ -565,29 +563,6 @@ export const sponsors: Sponsor[] = ([
       ja: '$2 無料 + 初回 30% ボーナス',
     },
     couponCode: 'CCSWITCH',
-  },
-  {
-    id: 'rightcode',
-    name: 'Right Code',
-    icon: rightcodeIcon,
-    url: 'https://www.rightapi.ai/register?aff=CCSWITCH',
-    tier: 'standard',
-    category: 'relay',
-    tagline: {
-      zh: '按量 / 包月双模式中转',
-      en: 'Pay-as-you-go & monthly relay',
-      ja: '従量課金・月額プラン対応の中継',
-    },
-    description: {
-      zh: '稳定提供 Claude Code、Codex、Gemini 等模型的中转服务，可选按量、包月两种计费模式。充值即可开票，企业、团队用户一对一对接。',
-      en: 'Reliable relay for Claude Code, Codex, and Gemini with both pay-as-you-go and monthly billing. Invoices on top-up, dedicated 1:1 enterprise and team support.',
-      ja: 'Claude Code、Codex、Gemini に対応する安定中継。従量課金と月額プランの 2 つの料金体系から選択可能。チャージ後にインボイス発行、法人・チーム向け専任サポートに対応。',
-    },
-    perk: {
-      zh: '每次充值 5% 按量额度',
-      en: '5% bonus pay-as-you-go credit',
-      ja: '毎回 5% の従量クレジット',
-    },
   },
   {
     id: 'sssaicode',
