@@ -21,6 +21,7 @@ import sssaicodeIcon from '@/assets/icons/sponsors/sssaicode.svg';
 import micuIcon from '@/assets/icons/sponsors/micu.svg';
 import claudecnIcon from '@/assets/icons/sponsors/claudecn.png';
 import runapiIcon from '@/assets/icons/sponsors/runapi.jpg';
+import modelgoIcon from '@/assets/icons/sponsors/modelgo.svg';
 import openmodelIcon from '@/assets/icons/sponsors/openmodel.jpg';
 import groorouteIcon from '@/assets/icons/sponsors/grooroute.jpg';
 import buytokenIcon from '@/assets/icons/sponsors/buytoken.svg';
@@ -105,6 +106,7 @@ const sponsorDisplayOrder = [
   'haoai',
   'stringai',
   'fenno',
+  'modelgo',
   'openmodel',
   'grooroute',
   'buytoken',
@@ -658,6 +660,30 @@ export const sponsors: Sponsor[] = ([
       zh: '首次充值 9 折',
       en: '10% off first top-up',
       ja: '初回チャージ 10% オフ',
+    },
+  },
+  {
+    id: 'modelgo',
+    name: 'ModelGo',
+    icon: modelgoIcon,
+    url: 'https://modelgo.ai/?utm_source=cc-switch&utm_medium=sponsorship&utm_content=readme&campaign_id=cc-switch&ad_group_id=readme',
+    tier: 'standard',
+    category: 'aggregator',
+    iconBg: 'light',
+    tagline: {
+      zh: '一站式 AI 模型聚合平台',
+      en: 'One-stop AI model aggregation platform',
+      ja: 'ワンストップの AI モデル統合プラットフォーム',
+    },
+    description: {
+      zh: 'ModelGo 是一站式 AI 模型聚合平台，一个 API Key 即可调用 Claude、GPT、Gemini、DeepSeek 等热门模型和图片、语音、视频模型。兼容 OpenAI 和 Anthropic 协议，无缝接入 Claude Code、Codex、Cursor 等工具。服务可用性 99.99%，并提供 7×24 小时技术支持。调用费用逐笔可查，提供可视化看板，支持预算与消费上限管理。',
+      en: "ModelGo is a one-stop AI model aggregation platform. A single API key gives you access to Claude, GPT, Gemini, DeepSeek, and other popular models, as well as image, speech, and video models. It is compatible with the OpenAI and Anthropic protocols and plugs seamlessly into tools such as Claude Code, Codex, and Cursor. The platform offers 99.99% service availability and 24/7 technical support. Every call's cost is itemized, with a visual dashboard plus budget and spending-limit management.",
+      ja: 'ModelGo はワンストップの AI モデル統合プラットフォームです。1 つの API キーで Claude、GPT、Gemini、DeepSeek などの人気モデルに加え、画像・音声・動画モデルも利用できます。OpenAI と Anthropic のプロトコルに対応し、Claude Code、Codex、Cursor などのツールにシームレスに接続できます。サービス可用性は 99.99% で、24 時間年中無休のテクニカルサポートを提供します。料金は呼び出しごとに確認でき、可視化ダッシュボードや予算・利用上限の管理にも対応しています。',
+    },
+    perk: {
+      zh: '通过此链接注册即享 5 折 DeepSeek V4.1 Flash 1214 最新版，首充最高再享 25 美元奖励',
+      en: 'Register via this link for 50% off the latest DeepSeek V4.1 Flash (1214), plus up to $25 bonus on your first top-up',
+      ja: 'このリンクから登録で最新の DeepSeek V4.1 Flash（1214 版）が 50% オフ、初回チャージで最大 25 ドルのボーナス',
     },
   },
   {
