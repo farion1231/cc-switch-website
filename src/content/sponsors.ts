@@ -681,9 +681,9 @@ export const sponsors: Sponsor[] = ([
       ja: 'ModelGo はワンストップの AI モデル統合プラットフォームです。1 つの API キーで Claude、GPT、Gemini、DeepSeek などの人気モデルに加え、画像・音声・動画モデルも利用できます。OpenAI と Anthropic のプロトコルに対応し、Claude Code、Codex、Cursor などのツールにシームレスに接続できます。サービス可用性は 99.99% で、24 時間年中無休のテクニカルサポートを提供します。料金は呼び出しごとに確認でき、可視化ダッシュボードや予算・利用上限の管理にも対応しています。',
     },
     perk: {
-      zh: '通过此链接注册即享 5 折 DeepSeek V4.1 Flash 1214 最新版，首充最高再享 25 美元奖励',
-      en: 'Register via this link for 50% off the latest DeepSeek V4.1 Flash (1214), plus up to $25 bonus on your first top-up',
-      ja: 'このリンクから登録で最新の DeepSeek V4.1 Flash（1214 版）が 50% オフ、初回チャージで最大 25 ドルのボーナス',
+      zh: '首充最高赠 25 美元，享 5 折 DeepSeek V4.1 Flash 1214',
+      en: 'Up to $25 bonus on your first top-up, plus 50% off DeepSeek V4.1 Flash 1214',
+      ja: '初回チャージで最大 25 ドルのボーナス、DeepSeek V4.1 Flash 1214 が 50% オフ',
     },
   },
   {
