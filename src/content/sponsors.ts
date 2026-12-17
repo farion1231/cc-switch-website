@@ -13,8 +13,6 @@ import byteplusIcon from '@/assets/icons/sponsors/byteplus.png';
 import huoshanIcon from '@/assets/icons/sponsors/huoshan.png';
 import siliconflowIcon from '@/assets/icons/sponsors/siliconflow.svg';
 import cubenceIcon from '@/assets/icons/sponsors/cubence.svg';
-import dmxZhIcon from '@/assets/icons/sponsors/dmx-zh.jpeg';
-import dmxEnIcon from '@/assets/icons/sponsors/dmx-en.jpg';
 import ucloudIcon from '@/assets/icons/sponsors/ucloud.svg';
 import crazyrouterIcon from '@/assets/icons/sponsors/crazyrouter.svg';
 import sssaicodeIcon from '@/assets/icons/sponsors/sssaicode.svg';
@@ -134,7 +132,6 @@ const sponsorDisplayOrder = [
   'micu',
   'cubence',
   'crazyrouter',
-  'dmxapi',
   'qiniu',
   'sudocode-us',
   'xycai',
@@ -493,30 +490,6 @@ export const sponsors: Sponsor[] = ([
       ja: '毎回チャージ 10% オフ',
     },
     couponCode: 'CCSWITCH',
-  },
-  {
-    id: 'dmxapi',
-    name: 'DMXAPI',
-    icon: { zh: dmxZhIcon, en: dmxEnIcon, ja: dmxEnIcon, default: dmxEnIcon },
-    url: 'https://www.dmxapi.cn/register?aff=bUHu',
-    tier: 'standard',
-    category: 'aggregator',
-    iconBg: 'light',
-    tagline: {
-      zh: '一个 Key 用全球大模型',
-      en: 'One key for global LLMs',
-      ja: '1 つの Key で世界中の LLM',
-    },
-    description: {
-      zh: '一个 Key 用全球大模型，已为 200 多家企业用户提供服务。充值即开票、当天开票、并发不限制、1 元起充、7×24 在线技术辅导。',
-      en: 'One key, every major LLM. Trusted by 200+ enterprise customers. Instant invoices, unlimited concurrency, ¥1 minimum recharge, 24/7 support.',
-      ja: '1 つの Key で世界中の LLM を利用可能。200 社以上の法人実績、即時インボイス、並列数無制限、¥1 から、24 時間サポート。',
-    },
-    perk: {
-      zh: 'GPT/Claude/Gemini 全部 6.8 折，Claude Code 3.4 折',
-      en: 'GPT/Claude/Gemini at 32% off, Claude Code at 66% off',
-      ja: 'GPT/Claude/Gemini 32% オフ、Claude Code 66% オフ',
-    },
   },
   {
     id: 'ucloud',
