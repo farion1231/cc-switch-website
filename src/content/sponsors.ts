@@ -666,7 +666,7 @@ export const sponsors: Sponsor[] = ([
     id: 'modelgo',
     name: 'ModelGo',
     icon: modelgoIcon,
-    url: 'https://modelgo.ai/?utm_source=cc-switch&utm_medium=sponsorship&utm_content=readme&campaign_id=cc-switch&ad_group_id=readme',
+    url: 'https://modelgo.ai/?utm_source=cc-switch&utm_medium=sponsorship&utm_content=website&campaign_id=cc-switch&ad_group_id=website',
     tier: 'standard',
     category: 'aggregator',
     iconBg: 'light',
