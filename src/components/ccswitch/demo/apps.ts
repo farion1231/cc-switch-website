@@ -130,9 +130,9 @@ export const demoApps: DemoApp[] = [
     providers: claudeDesktopProviders,
     // Opens in Routing, so the sidebar shows the tag and model-mapping providers are usable.
     initialMode: 'route',
-    stack: { default: 'Kimi For Coding', members: { 'Kimi For Coding': 2, APINebula: 2, OpenRouter: 3 } },
+    stack: { default: 'Kimi For Coding', members: { 'Kimi For Coding': 2, APINebula: 2, 'APIKEY.FUN': 3 } },
     // Presets marked as model mapping (claudeDesktopMode: proxy) only work through routing.
-    needsRoute: ['Kimi For Coding', 'OpenRouter'],
+    needsRoute: ['Kimi For Coding'],
   },
   {
     id: 'codex',

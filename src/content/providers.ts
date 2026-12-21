@@ -12,12 +12,11 @@ import kimiCodeIconSvg from '@/assets/icons/kimi-code.svg?raw';
 import minimaxIcon from '@/assets/icons/minimax.svg';
 import openaiIcon from '@/assets/icons/openai.svg';
 import openaiIconSvg from '@/assets/icons/openai.svg?raw';
-import openRouterIcon from '@/assets/icons/openrouter.svg';
-import openRouterIconSvg from '@/assets/icons/openrouter.svg?raw';
 import qoderIconSvg from '@/assets/icons/qoder.svg?raw';
 import packyCodeIcon from '@/assets/icons/packycode.svg';
 import packyCodeIconSvg from '@/assets/icons/packycode.svg?raw';
 import aicodemirrorIcon from '@/assets/icons/sponsors/aicodemirror.svg';
+import apikeyFunIcon from '@/assets/icons/sponsors/apikeyfun.png';
 import apinebulaIcon from '@/assets/icons/sponsors/apinebula_icon.png';
 import kimiIcon from '@/assets/icons/sponsors/kimi.svg';
 import kimiIconSvg from '@/assets/icons/sponsors/kimi.svg?raw';
@@ -67,13 +66,23 @@ export interface Provider {
 const sponsorHref = (id: string) => sponsors.find((sponsor) => sponsor.id === id)?.url;
 
 // PatewayAI has presets for Claude Code, Claude Desktop, Codex, Gemini CLI and Grok Build only;
-// it sits just before OpenRouter in each of those lists.
+// it sits just before APIKEY.FUN in each of those lists.
 const pateway: Provider = {
   icon: patewayIcon,
   iconBg: 'bg-sky-500/15',
   name: 'PatewayAI',
   subtitle: 'https://pateway.ai',
   href: sponsorHref('pateway'),
+  isUrl: true,
+  isSvgUrl: true,
+};
+
+const apikeyFun: Provider = {
+  icon: apikeyFunIcon,
+  iconBg: 'bg-orange-500/15',
+  name: 'APIKEY.FUN',
+  subtitle: 'https://apikey.fan',
+  href: sponsorHref('apikey-fun'),
   isUrl: true,
   isSvgUrl: true,
 };
@@ -87,7 +96,7 @@ const KIMI_CODE_HREF: LocalizedText = {
 
 // Demo cards stand for providers the user has already added, so their order is the user's own
 // (the app's preset picker sorts by display name). By convention: the tool's own official
-// provider, then Kimi, then sponsors from the README; OpenRouter closes every list.
+// provider, then Kimi, then sponsors from the README; APIKEY.FUN closes every list that has it.
 export const claudeProviders: Provider[] = [
   {
     icon: anthropicIcon,
@@ -164,16 +173,7 @@ export const claudeProviders: Provider[] = [
     isSvgUrl: true,
   },
   pateway,
-  {
-    icon: openRouterIcon,
-    iconSvg: openRouterIconSvg,
-    iconBg: 'bg-orange-500/20',
-    iconColor: '#6566F1',
-    name: 'OpenRouter',
-    subtitle: 'https://openrouter.ai',
-    isUrl: true,
-    isSvgUrl: true,
-  },
+  apikeyFun,
 ];
 
 export const claudeDesktopProviders: Provider[] = [
@@ -220,16 +220,7 @@ export const claudeDesktopProviders: Provider[] = [
     isSvgUrl: true,
   },
   pateway,
-  {
-    icon: openRouterIcon,
-    iconSvg: openRouterIconSvg,
-    iconBg: 'bg-orange-500/20',
-    iconColor: '#6566F1',
-    name: 'OpenRouter',
-    subtitle: 'https://openrouter.ai',
-    isUrl: true,
-    isSvgUrl: true,
-  },
+  apikeyFun,
 ];
 
 export const codexProviders: Provider[] = [
@@ -295,16 +286,7 @@ export const codexProviders: Provider[] = [
     isSvgUrl: true,
   },
   pateway,
-  {
-    icon: openRouterIcon,
-    iconSvg: openRouterIconSvg,
-    iconBg: 'bg-orange-500/20',
-    iconColor: '#6566F1',
-    name: 'OpenRouter',
-    subtitle: 'https://openrouter.ai',
-    isUrl: true,
-    isSvgUrl: true,
-  },
+  apikeyFun,
 ];
 
 export const geminiProviders: Provider[] = [
@@ -358,16 +340,7 @@ export const geminiProviders: Provider[] = [
     isSvgUrl: true,
   },
   pateway,
-  {
-    icon: openRouterIcon,
-    iconSvg: openRouterIconSvg,
-    iconBg: 'bg-orange-500/20',
-    iconColor: '#6566F1',
-    name: 'OpenRouter',
-    subtitle: 'https://openrouter.ai',
-    isUrl: true,
-    isSvgUrl: true,
-  },
+  apikeyFun,
 ];
 
 export const opencodeProviders: Provider[] = [
@@ -413,16 +386,7 @@ export const opencodeProviders: Provider[] = [
     isUrl: true,
     isSvgUrl: true,
   },
-  {
-    icon: openRouterIcon,
-    iconSvg: openRouterIconSvg,
-    iconBg: 'bg-orange-500/20',
-    iconColor: '#6566F1',
-    name: 'OpenRouter',
-    subtitle: 'https://openrouter.ai',
-    isUrl: true,
-    isSvgUrl: true,
-  },
+  apikeyFun,
 ];
 
 export const openClawProviders: Provider[] = [
@@ -468,16 +432,7 @@ export const openClawProviders: Provider[] = [
     isUrl: true,
     isSvgUrl: true,
   },
-  {
-    icon: openRouterIcon,
-    iconSvg: openRouterIconSvg,
-    iconBg: 'bg-orange-500/20',
-    iconColor: '#6566F1',
-    name: 'OpenRouter',
-    subtitle: 'https://openrouter.ai',
-    isUrl: true,
-    isSvgUrl: true,
-  },
+  apikeyFun,
 ];
 
 export const hermesProviders: Provider[] = [
@@ -522,16 +477,7 @@ export const hermesProviders: Provider[] = [
     isUrl: true,
     isSvgUrl: true,
   },
-  {
-    icon: openRouterIcon,
-    iconSvg: openRouterIconSvg,
-    iconBg: 'bg-orange-500/20',
-    iconColor: '#6566F1',
-    name: 'OpenRouter',
-    subtitle: 'https://openrouter.ai',
-    isUrl: true,
-    isSvgUrl: true,
-  },
+  apikeyFun,
 ];
 
 export const grokBuildProviders: Provider[] = [
@@ -570,16 +516,7 @@ export const grokBuildProviders: Provider[] = [
     isSvgUrl: true,
   },
   pateway,
-  {
-    icon: openRouterIcon,
-    iconSvg: openRouterIconSvg,
-    iconBg: 'bg-orange-500/20',
-    iconColor: '#6566F1',
-    name: 'OpenRouter',
-    subtitle: 'https://openrouter.ai',
-    isUrl: true,
-    isSvgUrl: true,
-  },
+  apikeyFun,
 ];
 
 export const piProviders: Provider[] = [
@@ -623,16 +560,7 @@ export const piProviders: Provider[] = [
     isUrl: true,
     isSvgUrl: true,
   },
-  {
-    icon: openRouterIcon,
-    iconSvg: openRouterIconSvg,
-    iconBg: 'bg-orange-500/20',
-    iconColor: '#6566F1',
-    name: 'OpenRouter',
-    subtitle: 'https://openrouter.ai',
-    isUrl: true,
-    isSvgUrl: true,
-  },
+  apikeyFun,
 ];
 
 export const mcodeProviders: Provider[] = [
@@ -682,16 +610,7 @@ export const mcodeProviders: Provider[] = [
     isUrl: true,
     isSvgUrl: true,
   },
-  {
-    icon: openRouterIcon,
-    iconSvg: openRouterIconSvg,
-    iconBg: 'bg-orange-500/20',
-    iconColor: '#6566F1',
-    name: 'OpenRouter',
-    subtitle: 'https://openrouter.ai',
-    isUrl: true,
-    isSvgUrl: true,
-  },
+  apikeyFun,
 ];
 
 // Kimi Code: its own login first, then the API-key presets it shares with Pi.
@@ -716,7 +635,7 @@ export const kimiCodeProviders: Provider[] = [
     isUrl: true,
     isSvgUrl: true,
   },
-  ...piProviders.filter((provider) => provider.name !== 'Kimi For Coding' && provider.name !== 'OpenRouter'),
+  ...piProviders.filter((provider) => provider.name !== 'Kimi For Coding' && provider.name !== 'APIKEY.FUN'),
   {
     icon: deepseekIcon,
     iconBg: 'bg-blue-500/15',
@@ -725,7 +644,7 @@ export const kimiCodeProviders: Provider[] = [
     isUrl: true,
     isSvgUrl: true,
   },
-  ...piProviders.filter((provider) => provider.name === 'OpenRouter'),
+  apikeyFun,
 ];
 
 // Antigravity takes the Gemini presets: CC Switch writes the card into agy's Enterprise Gateway
