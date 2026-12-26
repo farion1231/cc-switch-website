@@ -19,6 +19,7 @@ import sssaicodeIcon from '@/assets/icons/sponsors/sssaicode.svg';
 import micuIcon from '@/assets/icons/sponsors/micu.svg';
 import claudecnIcon from '@/assets/icons/sponsors/claudecn.png';
 import runapiIcon from '@/assets/icons/sponsors/runapi.jpg';
+import laysoIcon from '@/assets/icons/sponsors/layso.svg';
 import modelgoIcon from '@/assets/icons/sponsors/modelgo.svg';
 import openmodelIcon from '@/assets/icons/sponsors/openmodel.jpg';
 import buytokenIcon from '@/assets/icons/sponsors/buytoken.svg';
@@ -104,6 +105,7 @@ const sponsorDisplayOrder = [
   'haoai',
   'stringai',
   'fenno',
+  'layso',
   'modelgo',
   'openmodel',
   'buytoken',
@@ -634,6 +636,31 @@ export const sponsors: Sponsor[] = ([
       en: '10% off first top-up',
       ja: '初回チャージ 10% オフ',
     },
+  },
+  {
+    id: 'layso',
+    name: 'LAYSO AI',
+    icon: laysoIcon,
+    url: 'https://www.layso.ai/?aff=ccswitch',
+    tier: 'standard',
+    category: 'aggregator',
+    iconTile: true,
+    tagline: {
+      zh: '高稳定、高性价比的 AI API 服务商',
+      en: 'Highly stable, cost-effective AI API provider',
+      ja: '安定性とコストパフォーマンスに優れた AI API プロバイダー',
+    },
+    description: {
+      zh: 'LAYSO AI 是一家高稳定、高性价比的 AI API 服务商，支持 Claude Code、Codex、Gemini、DeepSeek、Kimi、GLM 等 100+ 主流 AI 模型。GPT 最低 0.025x 倍率，国产模型 2.5 折起，GPT 上下文不额外双倍计费，提供企业专线、智能路由及开票服务。',
+      en: 'LAYSO AI is a highly stable, cost-effective AI API provider supporting 100+ mainstream AI models, including Claude Code, Codex, Gemini, DeepSeek, Kimi, and GLM. GPT starts at a 0.025x multiplier, Chinese models start at 25% of the official price, and GPT context carries no extra 2x billing. Enterprise dedicated lines, smart routing, and invoicing are also available.',
+      ja: 'LAYSO AI は安定性とコストパフォーマンスに優れた AI API プロバイダーで、Claude Code、Codex、Gemini、DeepSeek、Kimi、GLM など 100 以上の主要 AI モデルに対応しています。GPT は最低 0.025 倍の倍率、中国系モデルは公式価格の 25% から利用でき、GPT のコンテキストに追加の 2 倍課金はありません。企業向け専用回線、スマートルーティング、請求書発行にも対応しています。',
+    },
+    perk: {
+      zh: '新用户首次充值填写优惠码享 9 折',
+      en: '10% off the first top-up for new users with the code',
+      ja: '新規ユーザーはコード入力で初回チャージ 10% オフ',
+    },
+    couponCode: 'ccswitch',
   },
   {
     id: 'modelgo',
