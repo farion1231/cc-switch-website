@@ -42,6 +42,7 @@ import alltokensSiIcon from '@/assets/icons/sponsors/alltokens-si.png';
 import ppioIcon from '@/assets/icons/sponsors/ppio.png';
 import fluxaIcon from '@/assets/icons/sponsors/fluxa.png';
 import api88Icon from '@/assets/icons/sponsors/88api.png';
+import deeprouterIcon from '@/assets/icons/sponsors/deeprouter.png';
 import fastaitokenIcon from '@/assets/icons/sponsors/fastaitoken.png';
 import apioneIcon from '@/assets/icons/sponsors/apione.png';
 
@@ -136,6 +137,7 @@ const sponsorDisplayOrder = [
   'alltokens',
   'alltokens-si',
   'apione',
+  'deeprouter',
   'fastaitoken',
 ] as const;
 
@@ -1173,7 +1175,32 @@ export const sponsors: Sponsor[] = ([
       en: '$5 in trial credit for new users on sign-up',
       ja: '新規登録で $5 分のお試しクレジット',
     },
-  },  {
+  },
+  {
+    id: 'deeprouter',
+    name: 'DeepRouter',
+    icon: deeprouterIcon,
+    url: 'https://deeprouter.top/?from=ccswitch',
+    tier: 'standard',
+    category: 'aggregator',
+    iconTile: true,
+    tagline: {
+      zh: '稳定省心高性价比 API 平台',
+      en: 'A stable, hassle-free API platform at a great price',
+      ja: '安定・手間いらずで高コスパの API プラットフォーム',
+    },
+    description: {
+      zh: 'Claude Max 满血号池 0.9 元 = 1 美元，OpenAI 官 Key 直连 0.6 元 = 1 美元，另有 AWS、Azure、Gemini、DeepSeek 国产开源等多个优质官方特惠渠道可选，99%+ 高可用性，多种支付方式，工单自助开票。',
+      en: 'Full-strength Claude Max pool at ¥0.9 per $1 of usage and direct access with official OpenAI keys at ¥0.6 per $1, plus a choice of other discounted official channels including AWS, Azure, Gemini, DeepSeek, and Chinese open-source models. 99%+ availability, multiple payment methods, and self-service invoicing via tickets.',
+      ja: 'フル性能の Claude Max プールは 0.9 元 = 1 ドル、OpenAI 公式キー直結は 0.6 元 = 1 ドル。AWS、Azure、Gemini、DeepSeek や中国製オープンソースモデルなど、お得な公式チャネルも多数選べます。99% 以上の高可用性、多様な支払い方法、チケットからのセルフ請求書発行に対応。',
+    },
+    perk: {
+      zh: '专属链接注册送 $10 额度，首充赠 10%',
+      en: '$10 in credit when you sign up via the exclusive link, plus a 10% bonus on your first top-up',
+      ja: '専用リンクから登録で $10 分のクレジット、初回チャージで 10% 増量',
+    },
+  },
+  {
     id: 'fastaitoken',
     name: 'FastAIToken',
     icon: fastaitokenIcon,
