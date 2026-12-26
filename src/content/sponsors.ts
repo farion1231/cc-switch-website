@@ -21,7 +21,6 @@ import claudecnIcon from '@/assets/icons/sponsors/claudecn.png';
 import runapiIcon from '@/assets/icons/sponsors/runapi.jpg';
 import modelgoIcon from '@/assets/icons/sponsors/modelgo.svg';
 import openmodelIcon from '@/assets/icons/sponsors/openmodel.jpg';
-import groorouteIcon from '@/assets/icons/sponsors/grooroute.jpg';
 import buytokenIcon from '@/assets/icons/sponsors/buytoken.svg';
 import ospreyaiIcon from '@/assets/icons/sponsors/ospreyai.png';
 import apikeyFunIcon from '@/assets/icons/sponsors/apikeyfun.png';
@@ -106,7 +105,6 @@ const sponsorDisplayOrder = [
   'fenno',
   'modelgo',
   'openmodel',
-  'grooroute',
   'buytoken',
   'fluxa',
   'sudocode',
@@ -683,30 +681,6 @@ export const sponsors: Sponsor[] = ([
       ja: 'コード cc-switch で初回チャージ 10% オフ',
     },
     couponCode: 'cc-switch',
-  },
-  {
-    id: 'grooroute',
-    name: 'GrooRoute Pro',
-    icon: groorouteIcon,
-    url: 'https://grooroute.pro/sign-up?aff=qqm9',
-    tier: 'standard',
-    category: 'relay',
-    iconBg: 'light',
-    tagline: {
-      zh: '稳定流畅的多模型 API 中转',
-      en: 'Reliable, responsive multi-model API relay',
-      ja: '安定・快適なマルチモデル API 中継',
-    },
-    description: {
-      zh: 'GrooRoute Pro 是可靠流畅的 AI API 中转服务平台，接入 OpenAI、Claude、DeepSeek 等主流大模型。平台采用海外服务器部署，支持倍率档位自选，提供按量计费与订阅套餐两种方案，线路稳定、响应迅速。',
-      en: 'GrooRoute Pro is a reliable AI API relay platform with access to OpenAI, Claude, DeepSeek, and other mainstream models. Deployed on overseas servers, it offers selectable pricing-multiplier tiers, pay-as-you-go billing, and subscription plans with stable routes and fast responses.',
-      ja: 'GrooRoute Pro は OpenAI、Claude、DeepSeek などの主要モデルに対応する、信頼性の高い AI API 中継プラットフォームです。海外サーバーで運用され、料金倍率のプランを自由に選択でき、従量課金とサブスクリプションの両方を提供します。安定した回線と高速な応答で利用できます。',
-    },
-    perk: {
-      zh: '专属链接注册即送 ¥5 体验额度',
-      en: '¥5 in free trial credit via the exclusive signup link',
-      ja: '専用リンクから登録で 5 元分の無料お試しクレジット',
-    },
   },
   {
     id: 'buytoken',
