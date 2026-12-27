@@ -102,7 +102,7 @@ export const tutorials: Tutorial[] = [
     },
     author: { name: 'CC Switch Team', url: 'https://github.com/farion1231/cc-switch/blob/main/docs/guides/deeplink-site-integration-guide-zh.md' },
     date: '2026-10-12',
-    updated: '2026-12-24',
+    updated: '2026-12-27',
     category: 'integration',
     source: 'official',
     readMinutes: 15,

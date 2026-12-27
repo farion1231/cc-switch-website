@@ -6,7 +6,7 @@ Official source repository: https://github.com/farion1231/cc-switch
 
 ccswitch.io is the only official website of CC Switch. Other domains using the CC Switch name are not affiliated with the project.
 
-CC Switch is a free, open source (MIT) desktop app for Windows, macOS, and Linux that manages AI coding tools from one place. It supports 19 tools: Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, and Antigravity (switch mode, one active provider at a time, connected directly or through Local Routing); OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Oh My Pi, WorkBuddy, CodeBuddy CLI, ZCode, and Qoder CLI (coexist mode, several providers at once); and GitHub Copilot CLI (bring-your-own-model providers coexist; its official sign-in card opens a terminal).
+CC Switch is a free, open source (MIT) desktop app for Windows, macOS, and Linux that manages AI coding tools from one place. It supports 20 tools: Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, and Antigravity (switch mode, one active provider at a time, connected directly or through Local Routing); OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Oh My Pi, WorkBuddy, CodeBuddy CLI, ZCode, Qoder CLI, and Step Code (coexist mode, several providers at once); and GitHub Copilot CLI (bring-your-own-model providers coexist; its official sign-in card opens a terminal).
 
 Core capabilities:
 

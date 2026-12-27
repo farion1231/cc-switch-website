@@ -42,7 +42,7 @@ export const translations = {
       items: [
         {
           title: '一个应用，十九个工具',
-          description: '一个界面管理 Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Antigravity、Oh My Pi、GitHub Copilot CLI、WorkBuddy、CodeBuddy CLI、ZCode 和 Qoder CLI 的供应商配置。',
+          description: '一个界面管理 Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Antigravity、Oh My Pi、GitHub Copilot CLI、WorkBuddy、CodeBuddy CLI、ZCode、Qoder CLI 和 Step Code 的供应商配置。',
         },
         {
           title: '告别手动编辑',
@@ -292,7 +292,7 @@ export const translations = {
         },
         {
           question: '支持哪些 AI 编程工具？',
-          answer: '目前支持 19 个工具：Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、Antigravity 为切换式，同一时间只启用一个供应商，可以直连，也可以经本地路由转发；OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Oh My Pi、WorkBuddy、CodeBuddy CLI、ZCode、Qoder CLI 为共存式，可以同时添加多个供应商；GitHub Copilot CLI 两种都有：自带模型的供应商可以同时添加，官方登录卡只用来打开终端。各工具支持的功能（MCP、Skills、提示词、本地路由等）不完全相同，详见 GitHub README 的「各工具支持的功能」一节。',
+          answer: '目前支持 20 个工具：Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、Antigravity 为切换式，同一时间只启用一个供应商，可以直连，也可以经本地路由转发；OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Oh My Pi、WorkBuddy、CodeBuddy CLI、ZCode、Qoder CLI、Step Code 为共存式，可以同时添加多个供应商；GitHub Copilot CLI 两种都有：自带模型的供应商可以同时添加，官方登录卡只用来打开终端。各工具支持的功能（MCP、Skills、提示词、本地路由等）不完全相同，详见 GitHub README 的「各工具支持的功能」一节。',
         },
         {
           question: '我的 API Key 安全吗？',
@@ -802,7 +802,7 @@ export const translations = {
       items: [
         {
           title: 'One App, Nineteen Tools',
-          description: 'Manage providers for Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Antigravity, Oh My Pi, GitHub Copilot CLI, WorkBuddy, CodeBuddy CLI, ZCode, and Qoder CLI from one interface.',
+          description: 'Manage providers for Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Antigravity, Oh My Pi, GitHub Copilot CLI, WorkBuddy, CodeBuddy CLI, ZCode, Qoder CLI, and Step Code from one interface.',
         },
         {
           title: 'No More Manual Editing',
@@ -1052,7 +1052,7 @@ export const translations = {
         },
         {
           question: 'Which AI coding tools are supported?',
-          answer: 'CC Switch supports 19 tools. Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, and Antigravity are switch-mode tools with one active provider at a time, connected directly or through Local Routing; OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Oh My Pi, WorkBuddy, CodeBuddy CLI, ZCode, and Qoder CLI are coexist-mode tools that can hold several providers at once; GitHub Copilot CLI does both: bring-your-own-model providers coexist, while its official sign-in card only opens a terminal. Supported features (MCP, Skills, Prompts, Local Routing, and more) vary by tool — see “Supported Features by Tool” in the GitHub README.',
+          answer: 'CC Switch supports 20 tools. Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, and Antigravity are switch-mode tools with one active provider at a time, connected directly or through Local Routing; OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Oh My Pi, WorkBuddy, CodeBuddy CLI, ZCode, Qoder CLI, and Step Code are coexist-mode tools that can hold several providers at once; GitHub Copilot CLI does both: bring-your-own-model providers coexist, while its official sign-in card only opens a terminal. Supported features (MCP, Skills, Prompts, Local Routing, and more) vary by tool — see “Supported Features by Tool” in the GitHub README.',
         },
         {
           question: 'Is my API Key secure?',
@@ -1562,7 +1562,7 @@ export const translations = {
       items: [
         {
           title: '1つのアプリで19のツール',
-          description: 'Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Antigravity、Oh My Pi、GitHub Copilot CLI、WorkBuddy、CodeBuddy CLI、ZCode、Qoder CLI のプロバイダーを1つの画面で管理できます。',
+          description: 'Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Antigravity、Oh My Pi、GitHub Copilot CLI、WorkBuddy、CodeBuddy CLI、ZCode、Qoder CLI、Step Code のプロバイダーを1つの画面で管理できます。',
         },
         {
           title: '手動編集は不要',
@@ -1812,7 +1812,7 @@ export const translations = {
         },
         {
           question: 'どの AI コーディングツールに対応していますか？',
-          answer: '19 のツールに対応しています。Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、Antigravity は切り替え型で、同時に有効にできるプロバイダーは 1 つです。直接接続のほか、ローカルルーティング経由でも使えます。OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Oh My Pi、WorkBuddy、CodeBuddy CLI、ZCode、Qoder CLI は共存型で、複数のプロバイダーを同時に追加できます。GitHub Copilot CLI は両方の形を持ち、独自モデルのプロバイダーは共存型で追加でき、公式ログインカードはターミナルを開くだけです。対応機能（MCP、Skills、プロンプト、ローカルルーティングなど）はツールごとに異なります。詳しくは GitHub README の「ツール別の対応機能」をご覧ください。',
+          answer: '20 のツールに対応しています。Claude Code、Claude Desktop、Codex、Gemini CLI、Grok Build、Antigravity は切り替え型で、同時に有効にできるプロバイダーは 1 つです。直接接続のほか、ローカルルーティング経由でも使えます。OpenCode、OpenClaw、Hermes Agent、Pi、MiniMax Code、Kimi Code、DeepSeek Harness、Oh My Pi、WorkBuddy、CodeBuddy CLI、ZCode、Qoder CLI、Step Code は共存型で、複数のプロバイダーを同時に追加できます。GitHub Copilot CLI は両方の形を持ち、独自モデルのプロバイダーは共存型で追加でき、公式ログインカードはターミナルを開くだけです。対応機能（MCP、Skills、プロンプト、ローカルルーティングなど）はツールごとに異なります。詳しくは GitHub README の「ツール別の対応機能」をご覧ください。',
         },
         {
           question: 'API キーは安全ですか？',
