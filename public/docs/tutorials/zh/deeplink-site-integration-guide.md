@@ -173,12 +173,14 @@ CC Switch 内置图标里没有你的品牌时，用 `iconUrl` 给一个图片�
 
 `env` 里的变量原样保留；地址、Key、模型名这几个，URL 参数里也写了的话以 URL 参数为准。确认框会把每个变量列出来，敏感值打码。
 
-### Codex：附带 config.toml
+### Codex：附带 config.toml 与模型列表
 
 两种写法：
 
-- `configFormat=json`，内容是 `{"auth": {"OPENAI_API_KEY": "sk-xxxx"}, "config": "<config.toml 原文>"}`；
+- `configFormat=json`（默认），内容是 `{"auth": {"OPENAI_API_KEY": "sk-xxxx"}, "config": "<config.toml 原文>", "modelCatalog": {"models": [...]}}`（三项都可按需只写其中一部分，地址和 Key 已在 URL 参数里时只写 `{"modelCatalog": {"models": [...]}}` 即可）；
 - `configFormat=toml`，内容直接是 `config.toml` 原文。
+
+用 JSON 写法时，`modelCatalog.models` 会导入到供应商卡片的「模型列表」，切换后生成 `cc-switch-model-catalog.json` 供 Codex `/model` 和桌面端选择器使用。每项支持 `model`（必填）、`displayName`、`contextWindow`、`inputModalities`（`text` / `image` / `audio`）、`supportsParallelToolCalls`、`reasoningLevels` 和 `defaultReasoningLevel`；`baseInstructions` 这类系统提示词字段不从链接导入。默认模型优先取 URL 的 `model`，其次 `config.toml` 的顶层 `model`，再其次列表第一项，并在列表中排到第一行；确认框会完整列出将导入的模型。
 
 CC Switch 不会把整份文件照搬进用户的 `~/.codex/config.toml`，只收属于这个供应商的部分：
 

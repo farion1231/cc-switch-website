@@ -173,12 +173,14 @@ Sites that need extra environment variables (custom request headers, timeouts, t
 
 Variables in `env` are kept as they are. For the endpoint, key and model names, the URL parameters win if they are also set. The confirmation dialog lists every variable, with sensitive values masked.
 
-### Codex: embedded config.toml
+### Codex: embedded config.toml and model list
 
 Two forms:
 
-- `configFormat=json`, with content `{"auth": {"OPENAI_API_KEY": "sk-xxxx"}, "config": "<config.toml contents>"}`;
+- `configFormat=json` (default), with content `{"auth": {"OPENAI_API_KEY": "sk-xxxx"}, "config": "<config.toml contents>", "modelCatalog": {"models": [...]}}` (each top-level key is optional; when the endpoint and key are already in the URL parameters, `{"modelCatalog": {"models": [...]}}` alone works);
 - `configFormat=toml`, with the `config.toml` contents directly.
+
+With the JSON form, `modelCatalog.models` populates the provider card's model list so switching generates `cc-switch-model-catalog.json` for Codex's `/model` menu and desktop picker. Each entry accepts `model` (required), `displayName`, `contextWindow`, `inputModalities` (`text` / `image` / `audio`), `supportsParallelToolCalls`, `reasoningLevels` and `defaultReasoningLevel`; system-prompt overrides such as `baseInstructions` are not imported from links. Default model precedence is URL `model` > top-level `model` in `config.toml` > first listed model (placed first in the list), and the confirmation dialog lists every model to be imported.
 
 CC Switch does not copy the whole file into the user's `~/.codex/config.toml`. It only takes the parts that belong to this provider:
 
