@@ -21,6 +21,7 @@ import claudecnIcon from '@/assets/icons/sponsors/claudecn.png';
 import runapiIcon from '@/assets/icons/sponsors/runapi.jpg';
 import laysoIcon from '@/assets/icons/sponsors/layso.svg';
 import modelgoIcon from '@/assets/icons/sponsors/modelgo.svg';
+import wahoaiIcon from '@/assets/icons/sponsors/wahoai.svg';
 import openmodelIcon from '@/assets/icons/sponsors/openmodel.jpg';
 import buytokenIcon from '@/assets/icons/sponsors/buytoken.svg';
 import apikeyFunIcon from '@/assets/icons/sponsors/apikeyfun.png';
@@ -106,6 +107,7 @@ const sponsorDisplayOrder = [
   'fenno',
   'layso',
   'modelgo',
+  'wahoai',
   'openmodel',
   'buytoken',
   'fluxa',
@@ -658,6 +660,33 @@ export const sponsors: Sponsor[] = ([
       zh: '首充最高赠 25 美元，享 5 折 DeepSeek V4.1 Flash 1214',
       en: 'Up to $25 bonus on your first top-up, plus 50% off DeepSeek V4.1 Flash 1214',
       ja: '初回チャージで最大 25 ドルのボーナス、DeepSeek V4.1 Flash 1214 が 50% オフ',
+    },
+  },
+  {
+    id: 'wahoai',
+    name: 'WahoAI',
+    icon: wahoaiIcon,
+    url: {
+      zh: 'https://www.wahoai.com/s/2',
+      en: 'https://www.wahoai.com/s/2/en',
+      ja: 'https://www.wahoai.com/s/2/en',
+    },
+    tier: 'standard',
+    category: 'aggregator',
+    tagline: {
+      zh: '换渠道，不换 API Key',
+      en: 'Switch providers. Keep your API key.',
+      ja: 'チャネルを替えても、API キーはそのまま',
+    },
+    description: {
+      zh: '在 WahoAI 模型市场，你可以对比同一模型在不同渠道的价格、成功率和首字延迟，再把 Claude Code、Codex 或 Gemini CLI 的配置一键导入 CC Switch。通过专属链接注册，个人账户首充 9 折，充值页自动填码，活动截至 2027 年 1 月 27 日 17:29（北京时间）。',
+      en: 'On the WahoAI model marketplace, you can compare prices, success rates, and time to first token across providers for the same model, then import your Claude Code, Codex, or Gemini CLI configuration into CC Switch in one click. Sign up through the CC Switch link for 10% off your first top-up to your personal balance, applied automatically at checkout. Offer ends January 27, 2027 at 17:29 (UTC+8).',
+      ja: 'WahoAI のモデルマーケットでは、同じモデルの価格、成功率、最初のトークンまでの時間をチャネルごとに比較でき、Claude Code、Codex、Gemini CLI の設定をワンクリックで CC Switch にインポートできます。専用リンクから登録すると、個人アカウントの初回チャージが 10% オフになり、コードはチャージ画面で自動入力されます。2027 年 1 月 27 日 17:29（UTC+8）まで。',
+    },
+    perk: {
+      zh: '个人账户首充 9 折，2027 年 1 月 27 日截止',
+      en: '10% off first personal top-up until Jan 27',
+      ja: '個人の初回チャージ 10% オフ、2027/1/27 まで',
     },
   },
   {
