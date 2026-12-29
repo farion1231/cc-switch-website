@@ -150,7 +150,7 @@ const sponsorDisplayRank = new Map<string, number>(
 export const sponsors: Sponsor[] = ([
   {
     id: 'kimi-k2-7-code',
-    name: 'Kimi K3.1 Pro',
+    name: 'Kimi K3.2 Flash',
     icon: kimiIcon,
     url: {
       zh: 'https://platform.kimi.com?track_id=track-7cf2b91dcde043eda6ef9a95951a042c&aff=cc-switch',
@@ -182,14 +182,14 @@ export const sponsors: Sponsor[] = ([
       },
     ],
     tagline: {
-      zh: 'Moonshot AI 迄今最强的 3T 级开放权重模型',
-      en: "Moonshot AI's most capable 3T-class open-weight model",
-      ja: 'Moonshot AI 史上最高性能の 3T クラス・オープンウェイトモデル',
+      zh: '面向日常高频任务，快速响应、兼顾成本效率',
+      en: 'Built for fast, cost-efficient everyday work',
+      ja: '日常の高頻度タスク向け、高速応答とコスト効率を重視',
     },
     description: {
-      zh: 'Kimi K3.1 Pro 是 Moonshot AI 迄今最强的 3T 级开放权重模型，支持 100 万 Token 上下文。基于 Kimi K3，通过更大规模的后训练计算，K3.1 Pro 在编程、Agent 工作流、3D 创作和推理等方面实现持续提升。借助 CC Switch，你可以在各种 Agentic 工具中轻松配置并切换至 Kimi K3.1 Pro。',
-      en: "Kimi K3.1 Pro is Moonshot AI's most capable 3T-class open-weight model to date, with a 1-million-token context window. Built on Kimi K3 with substantially larger post-training compute, it delivers consistent gains across coding, agentic workflows, 3D creation, and reasoning. CC Switch makes it easy to configure and switch to Kimi K3.1 Pro across agentic tools.",
-      ja: 'Kimi K3.1 Pro は、Moonshot AI がこれまでに開発した中で最も高性能な 3T クラスのオープンウェイトモデルで、100 万トークンのコンテキストウィンドウに対応しています。Kimi K3 をベースに、より大規模な事後学習の計算資源を投入したことで、コーディング、エージェントワークフロー、3D 制作、推論の各分野で着実に性能が向上しています。CC Switch を使えば、さまざまなエージェントツールで Kimi K3.1 Pro を手軽に設定・切り替えできます。',
+      zh: 'Kimi K3.2 Flash 面向日常高频任务，主打快速响应与成本效率，支持 100 万 Token 上下文，并原生支持图片和视频输入。它在编程、推理和 Agent 任务中表现出色，适合批量处理和高频工作流，也适合并行执行子任务。借助 CC Switch，你可以方便地配置并切换 Kimi。',
+      en: 'Kimi K3.2 Flash is built for fast, cost-efficient everyday work, with a 1-million-token context window and native support for image and video inputs. It delivers strong performance across coding, reasoning, and agentic tasks, and is well suited to high-volume workflows and parallel agent execution. CC Switch makes it easy to configure and switch to Kimi across agentic tools.',
+      ja: 'Kimi K3.2 Flash は、日常的に頻繁に発生するタスク向けに、高速な応答とコスト効率を重視したモデルです。100 万トークンのコンテキストウィンドウに対応し、画像と動画の入力をネイティブにサポートします。コーディング、推論、エージェントタスクで優れた性能を発揮し、大量処理や高頻度のワークフロー、サブタスクの並列実行に適しています。CC Switch を使えば、さまざまなエージェントツールで Kimi を手軽に設定・切り替えできます。',
     },
     perk: {
       zh: 'API 新用户首充返 10% 额度，最高 ¥1000',
