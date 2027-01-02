@@ -1,6 +1,12 @@
 {
   "versions": [
     {
+      "version": "4.0.68",
+      "date": "2027-01-02",
+      "isPreRelease": false,
+      "summary": ""
+    },
+    {
       "version": "4.0.67",
       "date": "2026-12-31",
       "isPreRelease": false,
